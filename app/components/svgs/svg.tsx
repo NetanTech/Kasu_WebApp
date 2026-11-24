@@ -1,6 +1,6 @@
 // Icon svgs
 
-import { useId } from "react";
+import React, { useId } from "react";
 
 type EyeProps = Omit<React.SVGProps<SVGSVGElement>, "ref"> & {
   slashed?: boolean;
@@ -62,6 +62,209 @@ export function Eye({ slashed = false, className, ...props }: EyeProps) {
         strokeLinecap="round"
         style={slashStyle}
         className={slashClassName}
+      />
+    </svg>
+  );
+}
+
+export function HideShow({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={ className }
+      { ...props }
+    >
+      <path
+        d="M16.4766 11.25V6.75C16.4766 3 14.9766 1.5 11.2266 1.5H6.72656C2.97656 1.5 1.47656 3 1.47656 6.75V11.25C1.47656 15 2.97656 16.5 6.72656 16.5H11.2266C14.9766 16.5 16.4766 15 16.4766 11.25Z"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M11.2266 1.5V16.5"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M5.97656 7.08008L7.89656 9.00008L5.97656 10.9201"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function Calendar({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M5.33398 1.33334V3.33334"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M10.666 1.33334V3.33334"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M2.33398 6.06H13.6673"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M14 5.66668V11.3333C14 13.3333 13 14.6667 10.6667 14.6667H5.33333C3 14.6667 2 13.3333 2 11.3333V5.66668C2 3.66668 3 2.33334 5.33333 2.33334H10.6667C13 2.33334 14 3.66668 14 5.66668Z"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M7.99764 9.13335H8.00363"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M5.52889 9.13335H5.53488"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M5.52889 11.1334H5.53488"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function CheckDiamond({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="17"
+      height="16"
+      viewBox="0 0 17 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M5.7 15.75L4.275 13.35L1.575 12.75L1.8375 9.975L0 7.875L1.8375 5.775L1.575 3L4.275 2.4L5.7 0L8.25 1.0875L10.8 0L12.225 2.4L14.925 3L14.6625 5.775L16.5 7.875L14.6625 9.975L14.925 12.75L12.225 13.35L10.8 15.75L8.25 14.6625L5.7 15.75V15.75M6.3375 13.8375L8.25 13.0125L10.2 13.8375L11.25 12.0375L13.3125 11.55L13.125 9.45L14.5125 7.875L13.125 6.2625L13.3125 4.1625L11.25 3.7125L10.1625 1.9125L8.25 2.7375L6.3 1.9125L5.25 3.7125L3.1875 4.1625L3.375 6.2625L1.9875 7.875L3.375 9.45L3.1875 11.5875L5.25 12.0375L6.3375 13.8375V13.8375M8.25 7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875V7.875M7.4625 10.5375L11.7 6.3L10.65 5.2125L7.4625 8.4L5.85 6.825L4.8 7.875L7.4625 10.5375V10.5375"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function ChevronDown({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="8"
+      height="8"
+      viewBox="0 0 8 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M6.63938 2.98334L4.46604 5.15667C4.20937 5.41334 3.78938 5.41334 3.53271 5.15667L1.35938 2.98334"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function Bag({ className, ...props }: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M7.5 7.67001V6.70001C7.5 4.45001 9.31 2.24001 11.56 2.03001C14.24 1.77001 16.5 3.88001 16.5 6.51001V7.89001"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M9.0008 22H15.0008C19.0208 22 19.7408 20.39 19.9508 18.43L20.7008 12.43C20.9708 9.99 20.2708 8 16.0008 8H8.0008C3.7308 8 3.0308 9.99 3.3008 12.43L4.0508 18.43C4.2608 20.39 4.9808 22 9.0008 22Z"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M15.4945 12H15.5035"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M8.49451 12H8.50349"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
       />
     </svg>
   );
@@ -143,16 +346,18 @@ export function Verify({
 }
 
 export function ArrowRight({
+  size = 24,
   className,
   ...props
 }: {
+  size?: number;
   className?: string;
   props?: React.SVGProps<SVGSVGElement>;
 }) {
   return (
     <svg
-      width="24"
-      height="24"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -179,10 +384,7 @@ export function ArrowRight({
   );
 }
 
-export function Tick({
-  className,
-  ...props
-}: React.SVGProps<SVGSVGElement>) {
+export function Tick({ className, ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       width="11"
@@ -535,6 +737,93 @@ export function Google({
           <rect width="24" height="24" fill="white" />
         </clipPath>
       </defs>
+    </svg>
+  );
+}
+
+export function NotificationBell({
+  className,
+  props,
+}: {
+  className?: string;
+  props?: React.SVGProps<SVGSVGElement>;
+}) {
+  return (
+    <svg
+      className={className}
+      width="21"
+      height="24"
+      viewBox="0 0 21 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path
+        d="M10.4999 0.551406C14.9682 0.551406 18.5506 4.34911 18.5506 8.97741V9.78239C18.5549 10.564 18.7771 11.329 19.1932 11.988L20.4001 13.8884C21.7412 16.0011 20.7375 18.9084 18.3464 19.5934C17.5976 19.8079 16.842 19.9892 16.0822 20.1411C16.0752 20.1725 16.0672 20.2041 16.0557 20.2351C15.2361 22.4479 13.0433 24 10.4999 24C7.9566 24 5.76379 22.4479 4.94413 20.2351C4.93264 20.204 4.92377 20.1726 4.91679 20.1411C4.15727 19.9892 3.40195 19.8078 2.65345 19.5934C0.26226 18.9083 -0.740993 16.0009 0.599765 13.8875L1.80664 11.9871C2.22721 11.3205 2.45029 10.5456 2.44927 9.75473V8.97741C2.44927 4.34913 6.0317 0.551444 10.4999 0.551406ZM14.4113 20.4242C11.8156 20.7841 9.18336 20.7842 6.58763 20.4242C7.35424 21.7019 8.80665 22.5837 10.4999 22.5837C12.193 22.5837 13.6446 21.7017 14.4113 20.4242ZM10.4999 1.96865C6.85316 1.96869 3.84938 5.08168 3.84938 8.97741V9.75288L3.84665 9.95205C3.81274 10.9448 3.5161 11.9123 2.98616 12.7515L2.98525 12.7524L1.77838 14.6528C0.918038 16.0092 1.5961 17.8183 3.03538 18.2305C7.91578 19.6286 13.0841 19.6286 17.9645 18.2305C19.404 17.8183 20.0816 16.0088 19.2215 14.6538L18.0155 12.7533L18.0146 12.7524C17.4488 11.8573 17.1485 10.8163 17.1496 9.7538V9.4615L17.1505 9.46058V8.97741C17.1505 5.08166 14.1467 1.96865 10.4999 1.96865Z"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        fill="black"
+      />
+      <path
+        d="M18.8997 3.30475C18.8997 5.12991 17.4371 6.6095 15.6328 6.6095C13.8285 6.6095 12.3659 5.12991 12.3659 3.30475C12.3659 1.47959 13.8285 0 15.6328 0C17.4371 0 18.8997 1.47959 18.8997 3.30475Z"
+        fill="#D42620"
+      />
+    </svg>
+  );
+}
+
+export function ArrowDown({
+  className,
+  props,
+}: {
+  className?: string;
+  props?: React.SVGProps<SVGSVGElement>;
+}) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M15 7.50004C15 7.50004 11.3176 12.5 10 12.5C8.68233 12.5 5 7.5 5 7.5"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#7F7F7F"
+      />
+    </svg>
+  );
+}
+
+export function ArrowRight3({
+  className,
+  props,
+}: {
+  className?: string;
+  props?: React.SVGProps<SVGSVGElement>;
+}) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M3.5 8H12.5M9 11.5L12.5 8L9 4.5"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="currentColor"
+      />
     </svg>
   );
 }

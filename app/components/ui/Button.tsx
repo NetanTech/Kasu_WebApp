@@ -5,6 +5,7 @@ import {
   type MouseEventHandler,
   type ReactNode,
 } from "react";
+import { twMerge } from "tailwind-merge";
 
 export type ButtonSize = "sm" | "lg";
 export type ButtonVariant = "primary" | "secondary" | "social";
@@ -28,7 +29,7 @@ export interface ButtonProps
 
 
 const cn = (...classes: Array<string | false | null | undefined>) =>
-  classes.filter(Boolean).join(" ");
+  twMerge(classes.filter(Boolean).join(" "));
 
 
 const BASE =
@@ -141,7 +142,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={onClick}
         disabled={isDisabled || disabled}
         className={cn(
-          className,
           BASE,
           s.text,
           s.gap,
@@ -150,6 +150,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           variant === "secondary" && s.border,
           variant === "secondary" && size === "lg" && LG_SECONDARY_BORDER_BOOST,
           fullWidth && "w-full",
+          className,
         )}
         {...rest}
       >

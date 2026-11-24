@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google"
 import "./globals.css";
 import MotionProvider from "./components/ui/MotionProvider";
+import { cn } from "@/lib/utils";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full ${dmSans.variable} antialiased`}
+      className={cn("h-full", "antialiased", dmSans.variable, "font-sans")}
     >
       <body className="">
         <MotionProvider>{children}</MotionProvider>

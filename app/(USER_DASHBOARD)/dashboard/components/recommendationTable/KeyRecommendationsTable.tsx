@@ -40,7 +40,7 @@ export default function KeyRecommendationsTable({
   return (
     <section
       aria-labelledby="key-recommendations-title"
-      className="flex w-full  flex-col items-start overflow-x-auto rounded-lg border border-[#E7E7E7] bg-white font-['DM_Sans']"
+      className="flex w-full  flex-col items-start overflow-hidden rounded-lg border border-[#E7E7E7] bg-white font-['DM_Sans']"
     >
       {/* Table title */}
       <div className="flex items-center justify-between self-stretch px-5 py-4">
@@ -68,7 +68,7 @@ export default function KeyRecommendationsTable({
         </Link>
       </div>
 
-      <div role="table" aria-label="Key recommendations" className="flex w-full flex-col self-stretch">
+      <div role="table" aria-label="Key recommendations" className="flex w-full overflow-x-auto flex-col self-stretch">
         <TableHeader />
         {items.map((item) => (
           <div key={item.id} className="flex flex-col self-stretch">

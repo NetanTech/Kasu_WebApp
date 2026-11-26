@@ -1,7 +1,6 @@
 "use client";
 import {
   forwardRef,
-  useEffect,
   useState,
   type HTMLAttributes,
   type ReactNode,
@@ -129,13 +128,11 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
   delete (rest as Record<string, unknown>).alt;
   delete (rest as Record<string, unknown>).name;
 
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [src]);
+  const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
 
   const s = SIZES[size];
-  const showImage = variant === "image" && Boolean(src) && !failed;
+  const showImage = variant === "image" && Boolean(src) && failedSrc !== src;
   const showInitials = variant === "name" && Boolean(name && getInitials(name));
-  const showIcon = !showImage && !showInitials;
   const bordered = showImage || showInitials;
 
   const label =
@@ -149,7 +146,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
       <img
         src={src}
         alt=""
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(src)}
         className="size-full object-cover"
       />
     );

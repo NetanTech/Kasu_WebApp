@@ -25,7 +25,7 @@ const Page = () => {
               Updated 10m ago
             </p>
           </div>
-          <div className="flex items-center justify-between w-full">
+          <div className="flex flex-col lg:flex-row lg:items-center items-start gap-3 justify-between w-full">
             <div className="flex flex-col gap-1.5 items-start">
               <h5 className="text-black font-semibold">Sales</h5>
               <p className="body-xsmall-medium text-grey-300">

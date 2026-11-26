@@ -8,12 +8,13 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { navigation } from "@/config/navigation";
 
 export function NavMain() {
   const pathname = usePathname();
- 
+  const { setOpenMobile } = useSidebar();
 
   return (
     <>
@@ -31,6 +32,7 @@ export function NavMain() {
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     render={<Link href={item.href} />}
+                    onClick={() => setOpenMobile(false)}
                     isActive={isActive}
                     tooltip={item.label}
                     className="h-auto gap-4 rounded-lg px-4 py-2 body-small-regular [&_svg]:size-6 hover:bg-blue-50! hover:text-black! data-active:bg-blue-500 data-active:text-white data-active:hover:bg-blue-50 data-active:hover:text-black data-active:shadow-[0px_2px_4px_0px_#1738291F/12]"

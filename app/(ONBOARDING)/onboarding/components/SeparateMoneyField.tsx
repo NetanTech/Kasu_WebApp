@@ -3,6 +3,7 @@
 import { useIsomorphicLayoutEffect } from "@/app/lib/hooks/useIsomorphicLayoutEffect";
 import type { OnboardingValues } from "@/app/lib/utils/zodOnboardingSchema";
 import { useRef, useState } from "react";
+import { motion } from "motion/react";
 import { Controller, useFormContext } from "react-hook-form";
 import { cn, FOCUS_RING } from "../utils";
 import FieldError from "./FieldError";
@@ -81,10 +82,7 @@ const SeparateMoneyControl = ({
         className="flex flex-col items-start gap-4 rounded-xl bg-blue-50 p-4 focus:outline-none md:flex-row md:items-center md:justify-between md:p-6"
       >
         <div className="flex flex-col items-start gap-1.5">
-          <p
-            id="separate-money-label"
-            className="body-small-medium text-black"
-          >
+          <p id="separate-money-label" className="body-small-medium text-black">
             Do you separate business money from personal money?
           </p>
           <p
@@ -102,7 +100,7 @@ const SeparateMoneyControl = ({
           aria-label="Separate business and personal money"
           className="relative flex w-full items-center gap-2 rounded-xl bg-white p-1.5 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] md:w-auto"
         >
-          <span
+          <motion.span
             aria-hidden="true"
             className="absolute top-1.5 bottom-1.5 z-0 rounded-lg bg-blue-500 transition-[left,width] duration-150 ease-in-out motion-reduce:transition-none"
             style={{
@@ -110,13 +108,14 @@ const SeparateMoneyControl = ({
               width: indicatorStyle.width,
               opacity: indicatorStyle.width ? 1 : 0,
             }}
+            layout
           />
 
           {SEPARATE_MONEY_OPTIONS.map((option, index) => {
             const selected = index === activeIndex;
 
             return (
-              <button
+              <motion.button
                 key={option.value}
                 ref={(element) => {
                   buttonRefs.current[index] = element;
@@ -131,15 +130,23 @@ const SeparateMoneyControl = ({
                     ? "body-xsmall-medium text-white"
                     : "body-xsmall-regular text-grey-400 hover:text-black",
                 )}
+                layout
               >
-                <span
-                  aria-hidden="true"
-                  className="hidden w-[11px] justify-center sm:flex"
-                >
-                  {selected && <SelectionTick />}
-                </span>
+                
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{
+                      scale: selected ? 1 : 0,
+                    }}
+                    className="hidden w-[11px] justify-center sm:flex"
+                  >
+                    { 
+                    selected && 
+                    <SelectionTick />
+                     }
+                  </motion.span>
                 {option.label}
-              </button>
+              </motion.button>
             );
           })}
         </div>

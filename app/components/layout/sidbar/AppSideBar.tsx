@@ -9,17 +9,21 @@ import {
 } from "@/components/ui/sidebar";
 
 import { Plus } from "lucide-react";
+import Logo from "@/app/components/ui/Logo";
 import Button from "../../ui/Button";
 import { NavMain } from "./NavMain";
 
 export default function AppSidebar() {
   return (
-    <Sidebar collapsible="icon" className="border-none pl-3">
-      <SidebarHeader className="px-8 pt-9.5 group-data-[collapsible=icon]:px-0">
-        {/* Your logo */}
+    <Sidebar collapsible="icon" className="border-none gap-8 pl-3">
+      <SidebarHeader className="px-4 pt-6 lg:px-8 lg:pt-9.5 group-data-[collapsible=icon]:px-0">
+        <Logo
+          href="/dashboard"
+          className="group-data-[collapsible=icon]:hidden"
+        />
       </SidebarHeader>
 
-      <SidebarContent className="gap-5.5 overflow-x-hidden overflow-y-auto pl-8 pr-4 pt-5 group-data-[collapsible=icon]:px-0">
+      <SidebarContent className="gap-1 overflow-x-hidden overflow-y-auto pl-4 pr-2 pt-5 lg:pl-8 lg:pr-4 group-data-[collapsible=icon]:px-0!">
         <NavMain />
       </SidebarContent>
 

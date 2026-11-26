@@ -78,8 +78,8 @@ export function HideShow({
       viewBox="0 0 18 18"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={ className }
-      { ...props }
+      className={className}
+      {...props}
     >
       <path
         d="M16.4766 11.25V6.75C16.4766 3 14.9766 1.5 11.2266 1.5H6.72656C2.97656 1.5 1.47656 3 1.47656 6.75V11.25C1.47656 15 2.97656 16.5 6.72656 16.5H11.2266C14.9766 16.5 16.4766 15 16.4766 11.25Z"
@@ -97,6 +97,52 @@ export function HideShow({
       />
       <path
         d="M5.97656 7.08008L7.89656 9.00008L5.97656 10.9201"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function Card({ className, ...props }: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={ className }
+      { ...props }
+    >
+      <path
+        d="M1.5 6.37872H16.5"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M4.5 12.3787H6"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M7.875 12.3787H10.875"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="currentColor"
+      />
+      <path
+        d="M4.83 2.62872H13.1625C15.8325 2.62872 16.5 3.28872 16.5 5.92122V12.0787C16.5 14.7112 15.8325 15.3712 13.17 15.3712H4.83C2.1675 15.3787 1.5 14.7187 1.5 12.0862V5.92122C1.5 3.28872 2.1675 2.62872 4.83 2.62872Z"
         stroke-width="1.5"
         stroke-linecap="round"
         stroke-linejoin="round"

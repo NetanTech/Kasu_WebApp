@@ -33,6 +33,3 @@ export const bestSellingProducts: BestSellingProduct[] = [
     progressPercent: 25,
   },
 ];
-
-export const formatNaira = (amount: number) =>
-  `₦${amount.toLocaleString("en-NG")}`;

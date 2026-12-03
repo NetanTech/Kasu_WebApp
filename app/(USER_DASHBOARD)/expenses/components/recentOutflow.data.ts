@@ -119,6 +119,3 @@ export const filterExpenses = (
   }
   return expenses.filter((expense) => expense.type === TYPE_FILTERS[filter]);
 };
-
-export const formatNaira = (amount: number) =>
-  `₦${amount.toLocaleString("en-NG")}`;

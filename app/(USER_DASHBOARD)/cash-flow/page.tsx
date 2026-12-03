@@ -1,9 +1,51 @@
 import { Calendar, ChevronDown } from "@/app/components/svgs/svg";
-import StatCard from "../dashboard/components/StatCard";
+import StatCards, { type StatCardItem } from "@/app/components/ui/StatCards";
+import { formatNaira, formatPercent } from "@/lib/formatters";
 import CashInAndOut from "./components/CashInAndOut";
 import FromProfitToCash from "./components/FromProfitToCash";
 import WhoOwesYou from "./components/WhoOwesYou";
 import WhatToDo from "./components/WhatToDo";
+
+const stats: StatCardItem[] = [
+  {
+    title: "Cash received",
+    value: 3_660_000,
+    valueFormat: { kind: "currency", compact: true },
+    bottom: (
+      <p className="text-red-500 body-xsmall-regular">
+        {formatPercent(-27.2, { decimals: 1 })} vs previous 30 days
+      </p>
+    ),
+  },
+  {
+    title: "Cash spent",
+    value: 5_410_000,
+    valueFormat: { kind: "currency", compact: true },
+    bottom: (
+      <p className="text-green-500 body-xsmall-regular">
+        {formatPercent(-7.8, { decimals: 1 })} vs previous 30 days
+      </p>
+    ),
+  },
+  {
+    title: "Net cash movement",
+    value: 1_750_000,
+    valueFormat: { kind: "currency", compact: true, prefix: "−" },
+    bottom: (
+      <p className="text-grey-300 body-xsmall-regular">
+        Before: −{formatNaira(841_519, { compact: true })}
+      </p>
+    ),
+  },
+  {
+    title: "Owed by customers",
+    value: 919_122,
+    valueFormat: { kind: "currency", compact: true },
+    bottom: (
+      <p className="text-grey-300 body-xsmall-regular">6 customers</p>
+    ),
+  },
+];
 
 const Page = () => {
   return (
@@ -17,11 +59,8 @@ const Page = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              className="flex items-center gap-2 px-2.5 py-2 bg-white border border-[#e7e7e7] body-xsmall-medium text-black rounded-xl"
-            >
+          <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:w-fit lg:gap-6">
+            <button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e7e7e7] bg-white px-2.5 py-2 body-xsmall-medium text-black lg:w-fit">
               <Calendar className="text-grey-400" />
               This Month (October)
               <ChevronDown className="text-grey-400" />
@@ -30,42 +69,7 @@ const Page = () => {
         </div>
 
         {/* Stat Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 w-full">
-          <StatCard
-            title="Cash received"
-            value="₦3.66M"
-            bottom={
-              <p className="text-red-500 body-xsmall-regular">
-                -27.2% vs previous 30 days
-              </p>
-            }
-          />
-          <StatCard
-            title="Cash spent"
-            value="₦5.41M"
-            bottom={
-              <p className="text-green-500 body-xsmall-regular">
-                -7.8% vs previous 30 days
-              </p>
-            }
-          />
-          <StatCard
-            title="Net cash movement"
-            value="−₦1.75M"
-            bottom={
-              <p className="text-grey-300 body-xsmall-regular">
-                Before: −₦841,519
-              </p>
-            }
-          />
-          <StatCard
-            title="Owed by customers"
-            value="₦919,122"
-            bottom={
-              <p className="text-grey-300 body-xsmall-regular">6 customers</p>
-            }
-          />
-        </div>
+        <StatCards items={stats} columns={4} />
 
         {/* Owing details */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-5 gap-4">

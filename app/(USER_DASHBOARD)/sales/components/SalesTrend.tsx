@@ -9,7 +9,7 @@ const SalesTrend = () => {
   const [filter, setFilter] = useState<"week" | "month" | "year">("month");
   return (
     <div className="p-6 bg-white border border-grey-50 rounded-xl flex flex-col gap-5 w-full">
-      <div className="flex items-center w-full justify-between">
+      <div className="flex flex-col md:flex-row items-start md:items-center w-full justify-between gap-4">
         <div className="flex flex-col ">
           <p className="body-large-medium text-black">Sales Trend</p>
           <p className="text-[12px] text-grey-400 leading-4">
@@ -18,10 +18,11 @@ const SalesTrend = () => {
         </div>
 
         {/* Tab */}
-        <div className="bg-[#f9f9f9] rounded-xl px-5 py-0.75 flex items-center gap-2.5">
+        <div className="flex w-full items-center justify-between rounded-xl bg-[#f9f9f9] md:w-fit md:shrink-0">
           {filters.map((f) => (
             <button
-              className={`rounded-lg px-4 capitalize py-1.5 ${filter === f ? "text-white bg-blue-500 body-small-medium shadow-[0px_1px_2px_0px_#0000000D]" : "text-grey-400 body-xsmall-medium"}`}
+              type="button"
+              className={`rounded-lg w-full md:w-fit px-4 capitalize py-1.5 ${filter === f ? "text-white bg-blue-500 body-small-medium shadow-[0px_1px_2px_0px_#0000000D]" : "text-grey-400 body-xsmall-medium"}`}
               onClick={() => setFilter(f as "week" | "month" | "year")}
               key={f}
             >
@@ -50,7 +51,7 @@ const SalesTrend = () => {
       />
 
       {/* Insight */}
-      <div className="bg-grey-50 py-2.5 px-4 rounded-lg flex items-center justify-between">
+      <div className="bg-grey-50 py-2.5 px-4 rounded-lg flex flex-col lg:flex-row lg:items-center justify-between gap-2">
         <p className="body-xsmall-regular text-grey-400 max-w-90 flex items-center gap-1">
           <CheckDiamond className="text-blue-500" />
           Highest single sales day was Saturday 26th (₦410,000)

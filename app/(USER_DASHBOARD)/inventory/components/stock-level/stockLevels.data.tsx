@@ -1,4 +1,5 @@
 import type { DataTableColumn } from "@/app/components/ui/DataTable";
+import { formatNaira } from "@/lib/formatters";
 import StockStatusBadge, { type StockStatus } from "./StockStatusBadge";
 
 export interface StockItem {
@@ -12,9 +13,6 @@ export interface StockItem {
   unitPrice: string;
   status: StockStatus;
 }
-
-export const formatNaira = (amount: number) =>
-  `₦${amount.toLocaleString("en-NG")}`;
 
 export const stockItems: StockItem[] = [
   {

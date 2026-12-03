@@ -1,4 +1,5 @@
-import { formatNaira, type ExpenseEntry } from "./recentOutflow.data";
+import { formatNaira } from "@/lib/formatters";
+import { type ExpenseEntry } from "./recentOutflow.data";
 
 export const EXPENSE_GRID =
   "grid grid-cols-2 sm:grid-cols-[1fr_2fr_1fr_1fr] gap-x-3 gap-y-3 sm:gap-x-6";

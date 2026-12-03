@@ -1,5 +1,6 @@
 import PaymentStatusBadge from "./PaymentStatusBadge";
-import { formatNaira, type RecentSale } from "./recentSales.data";
+import { formatNaira } from "@/lib/formatters";
+import { type RecentSale } from "./recentSales.data";
 
 export const RECENT_SALES_GRID =
   "grid grid-cols-[88px_107px_minmax(82px,1fr)_66px_96px] gap-x-[38px]";

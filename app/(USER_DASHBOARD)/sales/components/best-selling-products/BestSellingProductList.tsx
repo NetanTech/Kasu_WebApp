@@ -1,10 +1,8 @@
-import {
-  bestSellingProducts,
-  formatNaira,
-} from "./bestSellingProducts.data";
+import { formatNaira } from "@/lib/formatters";
+import { bestSellingProducts } from "./bestSellingProducts.data";
 
 const BestSellingProductList = () => (
-  <div className="flex w-full flex-col gap-10.5">
+  <div className="flex w-full flex-col gap-6 lg:gap-10.5">
     {bestSellingProducts.map((product) => (
       <div key={product.id} className="flex w-full flex-col gap-1.5">
         <div className="flex w-full items-start justify-between gap-4">

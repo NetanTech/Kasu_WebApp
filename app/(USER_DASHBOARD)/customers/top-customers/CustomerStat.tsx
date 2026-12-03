@@ -1,19 +1,11 @@
 "use client";
 import React from "react";
 import { motion } from 'motion/react'
+import { formatNumber } from "@/lib/formatters";
 
 interface CustomerStatProps {
   name: string;
   price: number;
-}
-
-export function formatNumber(value: number) {
-  return new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN",
-    currencyDisplay: "narrowSymbol",
-    notation: "standard",
-  }).format(value);
 }
 
 // Deterministic so the chart is stable across prerender and hydration.

@@ -60,22 +60,24 @@ const RecentSalesTable = () => {
         })}
       </div>
 
-      <div role="table" aria-label="Recent outflow ledger" className="w-full">
-        <div role="rowgroup">
-          <TableHeader />
-        </div>
-        <div role="rowgroup" className="flex flex-col gap-4 pt-3">
-          {expenses.length > 0 ? (
-            expenses.map((expense) => (
-              <TableRow key={expense.id} expense={expense} />
-            ))
-          ) : (
-            <div role="row">
-              <div role="cell" className="body-xsmall-regular py-4 text-center text-grey-300">
-                No expenses found for this filter.
+      <div className="overflow-x-auto">
+        <div role="table" aria-label="Recent outflow ledger" className="min-w-[591px]">
+          <div role="rowgroup">
+            <TableHeader />
+          </div>
+          <div role="rowgroup" className="flex flex-col gap-4 pt-3">
+            {expenses.length > 0 ? (
+              expenses.map((expense) => (
+                <TableRow key={expense.id} expense={expense} />
+              ))
+            ) : (
+              <div role="row">
+                <div role="cell" className="body-xsmall-regular py-4 text-center text-grey-300">
+                  No expenses found for this filter.
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </section>

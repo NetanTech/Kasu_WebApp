@@ -1,7 +1,7 @@
 "use client"
 import Button from "@/app/components/ui/Button";
 import React from "react";
-import { formatNumber } from "../../customers/top-customers/CustomerStat";
+import { formatNumber } from "@/lib/formatters";
 
 interface CustomerDetails {
   CusName: string;

@@ -1,4 +1,5 @@
 import type { DataTableColumn } from "@/app/components/ui/DataTable";
+import { formatNaira } from "@/lib/formatters";
 import CustomerStatusBadge, { type CustomerStatus } from "./CustomerStatusBadge";
 
 export interface Customer {
@@ -11,9 +12,6 @@ export interface Customer {
   owes: number;
   status: CustomerStatus;
 }
-
-export const formatNaira = (amount: number) =>
-  `₦${amount.toLocaleString("en-NG")}`;
 
 export const customers: Customer[] = [
   {

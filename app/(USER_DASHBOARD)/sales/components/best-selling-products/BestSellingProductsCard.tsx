@@ -4,7 +4,7 @@ import BestSellingProductList from "./BestSellingProductList";
 const BestSellingProductsCard = () => (
   <section
     aria-labelledby="best-selling-products-heading"
-    className="flex h-full w-full flex-col justify-center gap-60 rounded-xl border border-[#E7E7E7] bg-white p-6"
+    className="flex h-fit w-full flex-col justify-between gap-5 rounded-xl border border-[#E7E7E7] bg-white p-6 lg:h-full"
   >
     <div className="flex w-full flex-col gap-8">
       <div className="flex w-full items-center justify-between gap-4">
@@ -34,7 +34,7 @@ const BestSellingProductsCard = () => (
       <BestSellingProductList />
     </div>
 
-    <div className="flex w-full items-center justify-between gap-4 rounded-xl bg-[#F4F4F2] px-4 py-4">
+    <div className="flex w-full flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-xl bg-[#F4F4F2] px-4 py-4">
       <div className="flex min-w-0 items-center gap-2">
         {/* Mock icon — replace with the production icon when available. */}
         <svg
@@ -61,7 +61,7 @@ const BestSellingProductsCard = () => (
 
       <button
         type="button"
-        className="shrink-0 body-xsmall-medium text-black outline-none focus-visible:underline focus-visible:underline-offset-4"
+        className="shrink-0 rounded-lg border border-[#e7e7e7] px-4 py-3 body-xsmall-medium text-black outline-none focus-visible:underline focus-visible:underline-offset-4"
       >
         Reorder
       </button>

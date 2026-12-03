@@ -2,7 +2,7 @@ import { Download04Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 const RecentSalesFooter = () => (
-  <div className="flex h-[18px] w-full items-center justify-between gap-4">
+  <div className="flex w-full flex-col items-start justify-between gap-x-4 gap-y-2 sm:flex-row sm:items-center">
     <p className="body-xxsmall-regular text-grey-400">
       Showing last 5 of 148 entries
     </p>

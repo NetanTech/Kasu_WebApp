@@ -1,7 +1,7 @@
 import { ArrowRight } from "@/app/components/svgs/svg";
 
 const RecentSalesHeader = () => (
-  <div className="flex h-12 w-full items-center justify-between gap-4">
+  <div className="flex min-h-12 w-full items-center justify-between gap-4">
     <div className="flex flex-col items-start">
       <h2 id="recent-sales-heading" className="heading-6 text-black">
         Recent sales

@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { formatCompactNumber, formatNaira } from "@/lib/formatters";
 
 export interface SalesPoint {
   month: string;
@@ -17,9 +18,6 @@ export interface SalesPoint {
 interface SalesChartProps {
   data: SalesPoint[];
 }
-
-const naira = (v: number) => `₦${v.toLocaleString("en-NG")}`;
-const compact = (v: number) => (v === 0 ? "0" : `${v / 1_000_000}M`);
 
 function ChartTooltip({
   active,
@@ -33,7 +31,7 @@ function ChartTooltip({
   const get = (key: string) =>
     payload.find((p) => p.dataKey === key)?.value ?? 0;
 
-  const rows = [{ color: "bg-[#5C59E8]", value: get("profit") }];
+  const rows = [{ color: "bg-[#5C59E8]", value: get("sales") }];
 
   return (
     <div className="rounded-xl bg-white px-3 py-2.5 shadow-lg ring-1 ring-grey-50">
@@ -43,7 +41,7 @@ function ChartTooltip({
           className="flex items-center gap-2 py-0.5 text-sm text-grey-400"
         >
           <span className={`size-2.5 rounded-full ${row.color}`} />
-          {naira(row.value)}
+          {formatNaira(row.value)}
         </div>
       ))}
     </div>
@@ -87,7 +85,8 @@ const SalesTrendChart = ({ data }: SalesChartProps) => {
             axisLine={false}
             tickLine={false}
             tickMargin={12}
-            interval={0}
+            interval="preserveStartEnd"
+            minTickGap={16}
             tick={{ fill: "var(--color-grey-300)", fontSize: 12 }}
           />
           <YAxis
@@ -96,7 +95,7 @@ const SalesTrendChart = ({ data }: SalesChartProps) => {
             width={40}
             domain={[0, 5_000_000]}
             ticks={[0, 1_000_000, 2_000_000, 3_000_000, 4_000_000, 5_000_000]}
-            tickFormatter={compact}
+            tickFormatter={formatCompactNumber}
             tick={{ fill: "var(--color-grey-300)", fontSize: 12 }}
           />
           <Tooltip
@@ -106,7 +105,7 @@ const SalesTrendChart = ({ data }: SalesChartProps) => {
 
           <Area
             type="monotone"
-            dataKey="revenue"
+            dataKey="sales"
             stroke="var(--color-blue-200)"
             strokeWidth={2}
             fill={`url(#${salesId})`}

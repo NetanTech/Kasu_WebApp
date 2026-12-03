@@ -75,6 +75,3 @@ export const recentSales: RecentSale[] = [
     status: "paid",
   },
 ];
-
-export const formatNaira = (amount: number) =>
-  `₦${amount.toLocaleString("en-NG")}`;

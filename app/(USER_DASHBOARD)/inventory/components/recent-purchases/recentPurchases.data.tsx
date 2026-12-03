@@ -1,4 +1,5 @@
 import type { DataTableColumn } from "@/app/components/ui/DataTable";
+import { formatNaira } from "@/lib/formatters";
 
 export interface Purchase {
   id: string;
@@ -8,9 +9,6 @@ export interface Purchase {
   quantity: number;
   unitCost: number;
 }
-
-export const formatNaira = (amount: number) =>
-  `₦${amount.toLocaleString("en-NG")}`;
 
 export const purchases: Purchase[] = [
   {

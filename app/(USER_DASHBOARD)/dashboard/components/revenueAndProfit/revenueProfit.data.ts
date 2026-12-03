@@ -1,4 +1,4 @@
-import type { RevenuePoint } from "./chart"; 
+import type { RevenuePoint } from "./revenueProfit.types";
 
 /** Monthly revenue and net profit in naira (₦), shaped like the design. */
 export const revenueProfitByYear: Record<number, RevenuePoint[]> = {
@@ -35,6 +35,10 @@ export const revenueProfitByYear: Record<number, RevenuePoint[]> = {
 export const availableYears = Object.keys(revenueProfitByYear)
   .map(Number)
   .sort((a, b) => b - a);
+
+/** Years that can be selected without allowing a future period. */
+export const getSelectableYears = (currentYear: number) =>
+  availableYears.filter((year) => year <= currentYear);
 
 export const insightByYear: Record<number, string> = {
   2024: "Profit fell mainly because rice cost 21% more from wholesale mills.",

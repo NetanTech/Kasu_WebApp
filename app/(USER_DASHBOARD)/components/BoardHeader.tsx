@@ -19,17 +19,25 @@ const BoardHeader = () => {
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-        <button className="rounded-full w-10 h-10 border border-[#e7e7e7] p-2">
+        <button
+          type="button"
+          aria-label="Notifications"
+          className="w-10 h-10 p-2 border border-[#e7e7e7] rounded-full"
+        >
             <NotificationBell />
         </button>
 
-        <button className="flex items-center gap-2.5 py-1.5 pr-3 pl-2 border border-[#e7e7e7] rounded-lg">
-            <Avatar size="md" variant="image" src={'/images/avatar.png'}  />
-            <div className="flex items-start flex-col">
-                <p className="body-small-medium text-black">John Doe</p>
-                <p className="text-[#7f7f7f] body-xxsmall-regular">Johndoe345@email.com</p>
-            </div>
-            <ArrowDown />
+        <button
+          type="button"
+          aria-label="Account menu"
+          className="flex items-center gap-2.5 rounded-lg sm:border sm:border-[#e7e7e7] sm:py-1.5 sm:pr-3 sm:pl-2"
+        >
+            <Avatar size="md" variant="image" src={'/images/avatar.png'} alt="John Doe" />
+            <span className="hidden flex-col items-start sm:flex">
+                <span className="body-small-medium text-black">John Doe</span>
+                <span className="text-[#7f7f7f] body-xxsmall-regular">Johndoe345@email.com</span>
+            </span>
+            <ArrowDown className="hidden sm:block" />
         </button>
       </div>
     </header>

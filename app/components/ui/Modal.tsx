@@ -17,6 +17,8 @@ export interface ModalProps {
   className?: string;
   bodyClassName?: string;
   showCloseButton?: boolean;
+  /** Hide the default bordered header and render the title for screen readers only. */
+  hideHeader?: boolean;
 }
 
 const Modal = ({
@@ -29,6 +31,7 @@ const Modal = ({
   className,
   bodyClassName,
   showCloseButton = true,
+  hideHeader = false,
 }: ModalProps) => (
   <Dialog.Root open={open} onOpenChange={(nextOpen) => onOpenChange(nextOpen)}>
     <Dialog.Portal>
@@ -52,22 +55,26 @@ const Modal = ({
           className,
         )}
       >
-        <header
-          data-slot="modal-header"
-          className="shrink-0 border-b border-[#E7E7E7] px-6 py-5 pr-14"
-        >
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-4 h-1 w-10 rounded-full bg-grey-50 sm:hidden"
-          />
+        {hideHeader ? (
+          <Dialog.Title className="sr-only">{title}</Dialog.Title>
+        ) : (
+          <header
+            data-slot="modal-header"
+            className="shrink-0 border-b border-[#E7E7E7] px-6 py-5 pr-14"
+          >
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-4 h-1 w-10 rounded-full bg-grey-50 sm:hidden"
+            />
 
-          <Dialog.Title className="heading-6 text-black">{title}</Dialog.Title>
-          {description ? (
-            <Dialog.Description className="body-xsmall-regular mt-1 text-grey-300">
-              {description}
-            </Dialog.Description>
-          ) : null}
-        </header>
+            <Dialog.Title className="heading-6 text-black">{title}</Dialog.Title>
+            {description ? (
+              <Dialog.Description className="body-xsmall-regular mt-1 text-grey-300">
+                {description}
+              </Dialog.Description>
+            ) : null}
+          </header>
+        )}
 
         <div
           data-slot="modal-body"

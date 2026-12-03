@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useId,
   useImperativeHandle,
@@ -11,9 +12,11 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
+import { createPortal } from "react-dom";
 
 import {
   DROPDOWN_LIST_TALL,
+  DROPDOWN_LIST_TALL_MAX_HEIGHT,
   DROPDOWN_PANEL,
   DROPDOWN_ROW_ACTIVE_BG,
   DROPDOWN_ROW_ACTIVE_TEXT,
@@ -22,6 +25,7 @@ import {
   DROPDOWN_SCROLLBAR,
 } from "./dropdownStyles";
 import TextField, { type TextFieldProps } from "./Textfield";
+import { useDropdownPosition } from "./useDropdownPosition";
 
 const cn = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(" ");
@@ -86,6 +90,7 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(
 
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
+    const anchorRef = useRef<HTMLSpanElement>(null);
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
 
     const reduceMotion = useReducedMotion();
@@ -107,6 +112,16 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(
     const isOpen = open && canSuggest;
     const safeActive =
       isOpen && active >= 0 && active < suggestions.length ? active : -1;
+    const resolveAnchor = useCallback(
+      (element: HTMLElement | null) => element?.parentElement ?? null,
+      [],
+    );
+    const dropdownPosition = useDropdownPosition(anchorRef, isOpen, {
+      maxHeight: DROPDOWN_LIST_TALL_MAX_HEIGHT,
+      resolveAnchor,
+      measureRef: listRef,
+    });
+    const dropdownY = dropdownPosition?.placement === "top" ? 4 : -4;
 
     useEffect(() => {
       if (!canSuggest) {
@@ -242,53 +257,71 @@ export const EmailField = forwardRef<HTMLInputElement, EmailFieldProps>(
           safeActive >= 0 ? `${id}-option-${safeActive}` : undefined
         }
         fieldAdornment={
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-                className={DROPDOWN_PANEL}
-              >
-                <ul
-                  ref={listRef}
-                  id={listboxId}
-                  role="listbox"
-                  className={cn(DROPDOWN_LIST_TALL, DROPDOWN_SCROLLBAR)}
-                >
-                  {suggestions.map((email, index) => {
-                    const isActive = index === safeActive;
+          <>
+            <span ref={anchorRef} className="hidden" aria-hidden="true" />
+            <AnimatePresence>
+              {isOpen &&
+                createPortal(
+                  <motion.div
+                    initial={reduceMotion ? false : { opacity: 0, y: dropdownY }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: dropdownY }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className={DROPDOWN_PANEL}
+                    style={
+                      dropdownPosition
+                        ? {
+                            top: dropdownPosition.top,
+                            left: dropdownPosition.left,
+                            width: dropdownPosition.width,
+                          }
+                        : { visibility: "hidden" }
+                    }
+                  >
+                    <ul
+                      ref={listRef}
+                      id={listboxId}
+                      role="listbox"
+                      style={{
+                        maxHeight:
+                          dropdownPosition?.maxHeight ?? DROPDOWN_LIST_TALL_MAX_HEIGHT,
+                      }}
+                      className={cn(DROPDOWN_LIST_TALL, DROPDOWN_SCROLLBAR)}
+                    >
+                      {suggestions.map((email, index) => {
+                        const isActive = index === safeActive;
 
-                    return (
-                      <li
-                        key={email}
-                        id={`${id}-option-${index}`}
-                        role="option"
-                        data-index={index}
-                        aria-selected={isActive}
-                        onMouseDown={(event) => event.preventDefault()}
-                        onMouseMove={() => setActive(index)}
-                        onClick={() => choose(email)}
-                        className={cn(
-                          "flex cursor-pointer items-center gap-2 px-3.5 py-3",
-                          DROPDOWN_ROW_TEXT,
-                          isActive
-                            ? cn(
-                                DROPDOWN_ROW_ACTIVE_BG,
-                                DROPDOWN_ROW_ACTIVE_TEXT,
-                              )
-                            : DROPDOWN_ROW_IDLE_TEXT,
-                        )}
-                      >
-                        {email}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                        return (
+                          <li
+                            key={email}
+                            id={`${id}-option-${index}`}
+                            role="option"
+                            data-index={index}
+                            aria-selected={isActive}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onMouseMove={() => setActive(index)}
+                            onClick={() => choose(email)}
+                            className={cn(
+                              "flex cursor-pointer items-center gap-2 px-3.5 py-3",
+                              DROPDOWN_ROW_TEXT,
+                              isActive
+                                ? cn(
+                                    DROPDOWN_ROW_ACTIVE_BG,
+                                    DROPDOWN_ROW_ACTIVE_TEXT,
+                                  )
+                                : DROPDOWN_ROW_IDLE_TEXT,
+                            )}
+                          >
+                            {email}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>,
+                  document.body,
+                )}
+            </AnimatePresence>
+          </>
         }
       />
     );

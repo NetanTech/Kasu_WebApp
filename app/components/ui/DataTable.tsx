@@ -23,6 +23,8 @@ export interface DataTableProps<T> {
   /** Tailwind gap class between rows. */
   rowGap?: string;
   headerClassName?: string;
+  /** Optional classes for each body row, e.g. hover, selection, or completed states. */
+  getRowClassName?: (row: T) => string;
   footer?: ReactNode;
   className?: string;
 }
@@ -41,6 +43,7 @@ export function DataTable<T>({
   minWidth,
   rowGap = "gap-6",
   headerClassName,
+  getRowClassName,
   footer,
   className,
 }: DataTableProps<T>) {
@@ -92,7 +95,7 @@ export function DataTable<T>({
               <div
                 role="row"
                 key={getRowKey(row)}
-                className="grid"
+                className={cn("grid", getRowClassName?.(row))}
                 style={gridStyle}
               >
                 {columns.map((column) => {

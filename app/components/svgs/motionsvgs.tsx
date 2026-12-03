@@ -56,3 +56,39 @@ export function MainVerify(props: SVGMotionProps<SVGSVGElement>) {
   );
 }
 
+export function TickCircleMotion(props: SVGMotionProps<SVGSVGElement>) {
+  return (
+    <motion.svg
+      width="90"
+      height="90"
+      viewBox="0 0 90 90"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      initial={{ scale: 0.6, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 220, damping: 20 }}
+      {...props}
+    >
+      <motion.path
+        d="M45 82.5C65.625 82.5 82.5 65.625 82.5 45C82.5 24.375 65.625 7.5 45 7.5C24.375 7.5 7.5 24.375 7.5 45C7.5 65.625 24.375 82.5 45 82.5Z"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#0F973D"
+        initial={{ pathLength: 0, opacity: 0.6 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+      />
+      <motion.path
+        d="M29.0625 44.9997L39.675 55.6122L60.9375 34.3872"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#0F973D"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.35, ease: "easeOut", delay: 0.62 }}
+      />
+    </motion.svg>
+  );
+}

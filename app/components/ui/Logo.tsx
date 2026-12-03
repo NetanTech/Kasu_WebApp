@@ -23,7 +23,7 @@ export default function Logo({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/logo-mark.png"
+          src="/assets/kasu-logo.png"
           alt=""
           width={40}
           height={40}

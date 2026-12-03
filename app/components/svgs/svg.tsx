@@ -83,23 +83,23 @@ export function HideShow({
     >
       <path
         d="M16.4766 11.25V6.75C16.4766 3 14.9766 1.5 11.2266 1.5H6.72656C2.97656 1.5 1.47656 3 1.47656 6.75V11.25C1.47656 15 2.97656 16.5 6.72656 16.5H11.2266C14.9766 16.5 16.4766 15 16.4766 11.25Z"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
       <path
         d="M11.2266 1.5V16.5"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
       <path
         d="M5.97656 7.08008L7.89656 9.00008L5.97656 10.9201"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
     </svg>
@@ -114,38 +114,38 @@ export function Card({ className, ...props }: React.SVGProps<SVGSVGElement>) {
       viewBox="0 0 18 18"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={ className }
-      { ...props }
+      className={className}
+      {...props}
     >
       <path
         d="M1.5 6.37872H16.5"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
       <path
         d="M4.5 12.3787H6"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
       <path
         d="M7.875 12.3787H10.875"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
       <path
         d="M4.83 2.62872H13.1625C15.8325 2.62872 16.5 3.28872 16.5 5.92122V12.0787C16.5 14.7112 15.8325 15.3712 13.17 15.3712H4.83C2.1675 15.3787 1.5 14.7187 1.5 12.0862V5.92122C1.5 3.28872 2.1675 2.62872 4.83 2.62872Z"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
     </svg>
@@ -168,54 +168,54 @@ export function Calendar({
     >
       <path
         d="M5.33398 1.33334V3.33334"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M10.666 1.33334V3.33334"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M2.33398 6.06H13.6673"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M14 5.66668V11.3333C14 13.3333 13 14.6667 10.6667 14.6667H5.33333C3 14.6667 2 13.3333 2 11.3333V5.66668C2 3.66668 3 2.33334 5.33333 2.33334H10.6667C13 2.33334 14 3.66668 14 5.66668Z"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M7.99764 9.13335H8.00363"
-        stroke-width="2"
-        stroke-linecap="round"
+        strokeWidth="2"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M5.52889 9.13335H5.53488"
-        stroke-width="2"
-        stroke-linecap="round"
+        strokeWidth="2"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M5.52889 11.1334H5.53488"
-        stroke-width="2"
-        stroke-linecap="round"
+        strokeWidth="2"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
@@ -261,11 +261,43 @@ export function ChevronDown({
     >
       <path
         d="M6.63938 2.98334L4.46604 5.15667C4.20937 5.41334 3.78938 5.41334 3.53271 5.15667L1.35938 2.98334"
-        stroke-width="1.5"
+        strokeWidth="0.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function TickCircleSuccess({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="90"
+      height="90"
+      viewBox="0 0 90 90"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={ className }
+      { ...props }
+    >
+      <path
+        d="M45 82.5C65.625 82.5 82.5 65.625 82.5 45C82.5 24.375 65.625 7.5 45 7.5C24.375 7.5 7.5 24.375 7.5 45C7.5 65.625 24.375 82.5 45 82.5Z"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="#0F973D"
+      />
+      <path
+        d="M29.0625 44.9997L39.675 55.6122L60.9375 34.3872"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke="#0F973D"
       />
     </svg>
   );
@@ -284,31 +316,31 @@ export function Bag({ className, ...props }: React.SVGProps<SVGSVGElement>) {
     >
       <path
         d="M7.5 7.67001V6.70001C7.5 4.45001 9.31 2.24001 11.56 2.03001C14.24 1.77001 16.5 3.88001 16.5 6.51001V7.89001"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M9.0008 22H15.0008C19.0208 22 19.7408 20.39 19.9508 18.43L20.7008 12.43C20.9708 9.99 20.2708 8 16.0008 8H8.0008C3.7308 8 3.0308 9.99 3.3008 12.43L4.0508 18.43C4.2608 20.39 4.9808 22 9.0008 22Z"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-miterlimit="10"
-        stroke-linecap="round"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M15.4945 12H15.5035"
-        stroke-width="2"
-        stroke-linecap="round"
+        strokeWidth="2"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />
       <path
         d="M8.49451 12H8.50349"
-        stroke-width="2"
-        stroke-linecap="round"
+        strokeWidth="2"
+        strokeLinecap="round"
         stroke-linejoin="round"
         stroke="currentColor"
       />

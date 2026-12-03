@@ -13,9 +13,11 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 
 import {
   DROPDOWN_LIST,
+  DROPDOWN_LIST_MAX_HEIGHT,
   DROPDOWN_PANEL,
   DROPDOWN_ROW_ACTIVE_BG,
   DROPDOWN_ROW_ACTIVE_TEXT,
@@ -24,6 +26,7 @@ import {
   DROPDOWN_ROW_TEXT,
   DROPDOWN_SCROLLBAR,
 } from "./dropdownStyles";
+import { useDropdownPosition } from "./useDropdownPosition";
 
 export interface SelectOption {
   value: string;
@@ -54,6 +57,10 @@ interface SelectBaseProps {
   /** Shown when there are no options, or none match the search. */
   emptyText?: string;
   variant?: "outline" | "filled" | "ghost";
+  /** Compact trigger for inline filters. */
+  size?: "sm" | "md";
+  /** Set to false to make the field select-only. */
+  searchable?: boolean;
   /** Called as the user types in the search input. */
   onSearchChange?: (query: string) => void;
   chevronIcon?: ReactNode;
@@ -114,6 +121,8 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
     loadingText = "Loading...",
     emptyText = "No options found",
     variant = "outline",
+    size = "md",
+    searchable = true,
     onSearchChange,
     chevronIcon,
     checkIcon,
@@ -164,6 +173,10 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
   const filtered = useMemo(() => filterOptions(query), [options, query]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const safeActive = open && active >= 0 && active < filtered.length ? active : -1;
+  const dropdownPosition = useDropdownPosition(fieldRef, open, {
+    maxHeight: DROPDOWN_LIST_MAX_HEIGHT,
+    measureRef: listRef,
+  });
 
   const firstEnabled = (list: SelectOption[]) => list.findIndex((o) => !isOptionDisabled(o));
 
@@ -226,6 +239,8 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
   };
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (!searchable) return;
+
     const raw = e.target.value;
     let next = raw;
     if (!open && !multiple && selectedLabel) {
@@ -304,7 +319,10 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
       : placeholder;
 
   const triggerClasses = cn(
-    "flex min-h-10 w-full items-center gap-2 rounded-lg border px-3 py-1.5",
+    "flex w-full items-center border",
+    size === "sm"
+      ? "min-h-8 gap-1 rounded-sm px-2 py-1"
+      : "min-h-10 gap-2 rounded-lg px-3 py-1.5",
     "transition-colors duration-150 motion-reduce:transition-none",
     isDisabled
       ? "cursor-not-allowed border-grey-50 bg-grey-50"
@@ -391,17 +409,23 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
               aria-expanded={open}
               aria-haspopup="listbox"
               aria-controls={listboxId}
-              aria-autocomplete="list"
+              aria-autocomplete={searchable ? "list" : "none"}
               aria-activedescendant={safeActive >= 0 ? `${id}-option-${safeActive}` : undefined}
               aria-invalid={hasError || undefined}
               aria-describedby={errorMessage ? errorId : undefined}
               disabled={isDisabled}
+              readOnly={!searchable}
+              inputMode={searchable ? undefined : "none"}
               value={multiple || open ? query : selectedLabel}
               placeholder={inputPlaceholder}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
               className={cn(
-                "h-7 min-w-16 flex-1 bg-transparent text-base leading-6 tracking-[-0.02em] outline-none",
+                "flex-1 bg-transparent outline-none",
+                !searchable && "cursor-pointer caret-transparent",
+                size === "sm"
+                  ? "h-5 min-w-0 text-[13px] leading-4.5 tracking-[-0.08px]"
+                  : "h-7 min-w-16 text-base leading-6 tracking-[-0.02em]",
                 "placeholder:text-[#858D9D] disabled:cursor-not-allowed disabled:text-grey-100 disabled:placeholder:text-grey-100",
                 showingSelected
                   ? "font-medium text-[#333843]"
@@ -416,8 +440,9 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
           <span
             aria-hidden="true"
             className={cn(
-              "inline-flex size-5 shrink-0 items-center justify-center transition-transform duration-150 motion-reduce:transition-none [&>svg]:size-full",
-              open && "rotate-180",
+              "inline-flex shrink-0 items-center justify-center transition-transform duration-150 motion-reduce:transition-none [&>svg]:size-full",
+              size === "sm" ? "size-3" : "size-5",
+              open && dropdownPosition?.placement !== "top" && "rotate-180",
               isDisabled ? "text-grey-100" : "text-[#858D9D]",
             )}
           >
@@ -425,86 +450,102 @@ export const Select = forwardRef<HTMLInputElement, SelectProps>((props, ref) => 
           </span>
         </div>
 
-        {open && (
-          <div className={DROPDOWN_PANEL}>
-            <ul
-              ref={listRef}
-              id={listboxId}
-              role="listbox"
-              tabIndex={-1}
-              aria-multiselectable={multiple || undefined}
-              aria-busy={isLoading || undefined}
-              onFocus={() => inputRef.current?.focus()}
-              className={cn(DROPDOWN_LIST, DROPDOWN_SCROLLBAR)}
+        {open &&
+          createPortal(
+            <div
+              className={DROPDOWN_PANEL}
+              style={
+                dropdownPosition
+                  ? {
+                      top: dropdownPosition.top,
+                      left: dropdownPosition.left,
+                      width: dropdownPosition.width,
+                    }
+                  : { visibility: "hidden" }
+              }
             >
-              {isLoading ? (
-                <li
-                  role="presentation"
-                  className={cn(
-                    "animate-pulse px-3.5 py-3",
-                    DROPDOWN_ROW_TEXT,
-                    DROPDOWN_ROW_IDLE_TEXT,
-                  )}
-                >
-                  {loadingText}
-                </li>
-              ) : filtered.length === 0 ? (
-                <li
-                  role="presentation"
-                  className={cn(
-                    "px-3.5 py-3",
-                    DROPDOWN_ROW_TEXT,
-                    DROPDOWN_ROW_IDLE_TEXT,
-                  )}
-                >
-                  {emptyText}
-                </li>
-              ) : (
-                filtered.map((opt, i) => {
-                  const isSelected = selectedSet.has(opt.value);
-                  const disabled = isOptionDisabled(opt);
-                  const highlighted = i === safeActive && !disabled;
-                  return (
-                    <li
-                      key={opt.value}
-                      id={`${id}-option-${i}`}
-                      role="option"
-                      data-index={i}
-                      aria-selected={isSelected}
-                      aria-disabled={disabled || undefined}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onMouseMove={() => !disabled && setActive(i)}
-                      onClick={() => choose(opt)}
-                      className={cn(
-                        "flex items-start gap-2 px-3.5 py-3",
-                        DROPDOWN_ROW_TEXT,
-                        disabled
-                          ? DROPDOWN_ROW_DISABLED
-                          : cn(
-                              "cursor-pointer",
-                              isSelected || highlighted
-                                ? DROPDOWN_ROW_ACTIVE_TEXT
-                                : DROPDOWN_ROW_IDLE_TEXT,
-                            ),
-                        highlighted && DROPDOWN_ROW_ACTIVE_BG,
-                      )}
-                    >
-                      <span className="flex-1">{opt.label}</span>
-                      {isSelected && checkIcon && (
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex size-5 shrink-0 items-center justify-center [&>svg]:size-full"
-                        >
-                          {checkIcon}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })
-              )}
-            </ul>
-          </div>
-        )}
+              <ul
+                ref={listRef}
+                id={listboxId}
+                role="listbox"
+                tabIndex={-1}
+                aria-multiselectable={multiple || undefined}
+                aria-busy={isLoading || undefined}
+                onFocus={() => inputRef.current?.focus()}
+                style={{
+                  maxHeight: dropdownPosition?.maxHeight ?? DROPDOWN_LIST_MAX_HEIGHT,
+                }}
+                className={cn(DROPDOWN_LIST, DROPDOWN_SCROLLBAR)}
+              >
+                {isLoading ? (
+                  <li
+                    role="presentation"
+                    className={cn(
+                      "animate-pulse px-3.5 py-3",
+                      DROPDOWN_ROW_TEXT,
+                      DROPDOWN_ROW_IDLE_TEXT,
+                    )}
+                  >
+                    {loadingText}
+                  </li>
+                ) : filtered.length === 0 ? (
+                  <li
+                    role="presentation"
+                    className={cn(
+                      "px-3.5 py-3",
+                      DROPDOWN_ROW_TEXT,
+                      DROPDOWN_ROW_IDLE_TEXT,
+                    )}
+                  >
+                    {emptyText}
+                  </li>
+                ) : (
+                  filtered.map((opt, i) => {
+                    const isSelected = selectedSet.has(opt.value);
+                    const disabled = isOptionDisabled(opt);
+                    const highlighted = i === safeActive && !disabled;
+                    return (
+                      <li
+                        key={opt.value}
+                        id={`${id}-option-${i}`}
+                        role="option"
+                        data-index={i}
+                        aria-selected={isSelected}
+                        aria-disabled={disabled || undefined}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onMouseMove={() => !disabled && setActive(i)}
+                        onClick={() => choose(opt)}
+                        className={cn(
+                          "flex items-start gap-2 px-3.5 py-3",
+                          DROPDOWN_ROW_TEXT,
+                          disabled
+                            ? DROPDOWN_ROW_DISABLED
+                            : cn(
+                                "cursor-pointer",
+                                isSelected || highlighted
+                                  ? DROPDOWN_ROW_ACTIVE_TEXT
+                                  : DROPDOWN_ROW_IDLE_TEXT,
+                              ),
+                          highlighted && DROPDOWN_ROW_ACTIVE_BG,
+                        )}
+                      >
+                        <span className="flex-1">{opt.label}</span>
+                        {isSelected && checkIcon && (
+                          <span
+                            aria-hidden="true"
+                            className="inline-flex size-5 shrink-0 items-center justify-center [&>svg]:size-full"
+                          >
+                            {checkIcon}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })
+                )}
+              </ul>
+            </div>,
+            document.body,
+          )}
       </div>
 
       {name &&

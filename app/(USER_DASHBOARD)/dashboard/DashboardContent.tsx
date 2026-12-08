@@ -9,7 +9,6 @@ import RevenueAndProfit from "./components/revenueAndProfit/RevenueAndProfit";
 
 type DashboardContentProps = {
   header: ReactNode;
-  /** Temporary preview: show loading, then the empty state for every section. */
   previewStates?: boolean;
 };
 

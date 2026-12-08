@@ -1,8 +1,6 @@
-export type RecommendationTableState =
-  | "default"
-  | "empty"
-  | "error"
-  | "loading";
+import type { DataState } from "@/app/components/ui/states";
+
+export type RecommendationTableState = DataState;
 
 export type RecommendationResolution = "done" | "dismissed";
 

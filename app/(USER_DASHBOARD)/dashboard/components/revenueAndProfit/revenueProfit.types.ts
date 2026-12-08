@@ -1,4 +1,6 @@
-export type RevenueProfitState = "default" | "empty" | "error" | "loading";
+import type { DataState } from "@/app/components/ui/states";
+
+export type RevenueProfitState = DataState;
 
 export interface RevenuePoint {
   month: string;

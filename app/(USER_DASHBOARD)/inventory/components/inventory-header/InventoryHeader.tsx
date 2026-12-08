@@ -8,7 +8,7 @@ import Modal from "@/app/components/ui/Modal";
 import Select from "@/app/components/ui/Select";
 import TextField from "@/app/components/ui/Textfield";
 import { Plus } from "lucide-react";
-import { stockItems } from "./stock-level/stockLevels.data";
+import { stockItems } from "../stock-level/stockLevels.data";
 
 type Step = "form" | "result";
 

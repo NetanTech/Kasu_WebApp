@@ -1,46 +1,56 @@
-import React from "react";
+import { Users } from "lucide-react";
+import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { DataState } from "@/app/components/ui/states";
 import CustomerStat from "./CustomerStat";
+import { topCustomers } from "./topCustomers.data";
 
-const customers = [
-        {
-            name: 'Bola Foods',
-            price: 1450000
-        },
-        {
-            name: 'Sunrissw Hotel',
-            price: 920000
-        },
-        {
-            name: 'Grace Mart',
-            price: 450000
-        },
-        {
-            name: 'Eko Canteen',
-            price: 340000
-        },
-        {
-            name: 'Ngozi Retail',
-            price: 520000
-        },
-]
-
-const TopCustomers = () => {
-  return (
-    <div className="p-5 bg-white border border-grey-50 rounded-xl flex flex-col gap-5 w-full lg:col-span-2">
-        <div className="flex flex-col">
-            <h6 className="font-medium text-black">Top customers</h6>
-            <p className="body-xsmall-regular">By spend this period</p>
-        </div>
-
-        <div className="flex flex-col w-full gap-6">
-            {
-                customers.map((customer, id) => (
-                    <CustomerStat key={id} { ...customer }/>
-                ))
-            }
-        </div>
-    </div>
-  );
+type TopCustomersProps = {
+  state?: DataState;
 };
+
+const CustomerListSkeleton = () => (
+  <div aria-hidden className="flex w-full flex-col gap-6">
+    {Array.from({ length: 5 }).map((_, index) => (
+      <div key={index} className="flex flex-col gap-1.5">
+        <div className="flex w-full items-center justify-between">
+          <Skeleton className="h-4 w-28 bg-grey-50" />
+          <Skeleton className="h-4 w-20 bg-grey-50" />
+        </div>
+        <Skeleton className="h-2 w-full rounded-full bg-grey-50" />
+      </div>
+    ))}
+  </div>
+);
+
+const TopCustomers = ({ state = "default" }: TopCustomersProps) => (
+  <div
+    aria-busy={state === "loading"}
+    className="p-5 bg-white border border-grey-50 rounded-xl flex flex-col gap-5 w-full lg:col-span-2"
+  >
+    <div className="flex flex-col">
+      <h6 className="font-medium text-black">Top customers</h6>
+      <p className="body-xsmall-regular">By spend this period</p>
+    </div>
+
+    {state === "loading" ? (
+      <CustomerListSkeleton />
+    ) : state === "empty" ? (
+      <EmptyState
+        icon={Users}
+        title="No top customers yet"
+        description="Customer rankings appear once orders start coming in this period."
+      />
+    ) : state === "error" ? (
+      <ErrorState description="We couldn't load your top customers." />
+    ) : (
+      <div className="flex flex-col w-full gap-6">
+        {topCustomers.map((customer) => (
+          <CustomerStat key={customer.name} {...customer} />
+        ))}
+      </div>
+    )}
+  </div>
+);
 
 export default TopCustomers;

@@ -8,6 +8,7 @@ import {
   formatPercent,
 } from "@/lib/formatters";
 import StatValueTooltip from "./StatValueTooltip";
+import type { DataState } from "./states";
 
 export type StatValueFormat = {
   kind: "currency" | "number" | "compactNumber" | "percent";
@@ -18,7 +19,7 @@ export type StatValueFormat = {
   suffix?: string;
 };
 
-export type StatCardState = "default" | "empty" | "error" | "loading";
+export type StatCardState = DataState;
 
 const CARD_CLASS =
   "flex min-h-35 w-full flex-col gap-4 rounded-xl border border-grey-50 bg-white p-4 sm:gap-6 sm:p-6";

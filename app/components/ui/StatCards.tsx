@@ -44,7 +44,7 @@ const StatCards = ({
 }: StatCardsProps) => (
   <div
     className={cn(
-      "grid w-full grid-cols-2 gap-4",
+      "grid w-full grid-cols-1 gap-4",
       DESKTOP_COLUMNS[columns],
       className,
     )}
@@ -61,7 +61,7 @@ const StatCards = ({
           badge={item.badge}
           bottom={item.bottom}
           state={item.state ?? state}
-          className={cn(isLastOdd && "col-span-2 xl:col-span-1", item.className)}
+          className={cn(isLastOdd && "col-span-1 xl:col-span-1", item.className)}
         />
       );
     })}

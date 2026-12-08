@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import type { DataState } from "./states";
 
 export type DataTableColumn<T> = {
   /** Unique id, also used to read the raw value when no `render` is given. */
@@ -27,6 +29,14 @@ export interface DataTableProps<T> {
   getRowClassName?: (row: T) => string;
   footer?: ReactNode;
   className?: string;
+  /** Which state to render. Defaults to the live data. */
+  state?: DataState;
+  /** Number of skeleton rows shown while loading. */
+  loadingRowCount?: number;
+  /** Panel shown when `state` is `empty`. */
+  emptyState?: ReactNode;
+  /** Panel shown when `state` is `error`. */
+  errorState?: ReactNode;
 }
 
 const ALIGNMENT = {
@@ -46,6 +56,10 @@ export function DataTable<T>({
   getRowClassName,
   footer,
   className,
+  state = "default",
+  loadingRowCount = 4,
+  emptyState,
+  errorState,
 }: DataTableProps<T>) {
   const gridStyle: CSSProperties = {
     gridTemplateColumns: columns
@@ -55,9 +69,23 @@ export function DataTable<T>({
   const tableStyle: CSSProperties | undefined = minWidth
     ? { minWidth: `${minWidth}px` }
     : undefined;
+  const isFallback = state === "empty" || state === "error";
+  const isLoading = state === "loading";
+
+  if (isFallback) {
+    return (
+      <div className={cn("flex w-full flex-col gap-3", className)}>
+        {state === "error" ? errorState : emptyState}
+        {footer}
+      </div>
+    );
+  }
 
   return (
-    <div className={cn("flex w-full flex-col gap-3", className)}>
+    <div
+      className={cn("flex w-full flex-col gap-3", className)}
+      aria-busy={isLoading}
+    >
       <div className="w-full overflow-x-auto">
         <div
           role="table"
@@ -91,33 +119,57 @@ export function DataTable<T>({
           </div>
 
           <div role="rowgroup" className={cn("flex flex-col pt-3", rowGap)}>
-            {rows.map((row) => (
-              <div
-                role="row"
-                key={getRowKey(row)}
-                className={cn("grid", getRowClassName?.(row))}
-                style={gridStyle}
-              >
-                {columns.map((column) => {
-                  const value = (row as Record<string, unknown>)[column.key];
-                  return (
-                    <div
-                      role="cell"
-                      key={column.key}
-                      className={cn(
-                        "body-xsmall-regular min-w-0 px-3 text-black sm:px-6",
-                        ALIGNMENT[column.align ?? "left"],
-                        column.cellClassName,
-                      )}
-                    >
-                      {column.render
-                        ? column.render(row)
-                        : (value as ReactNode)}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
+            {isLoading
+              ? Array.from({ length: loadingRowCount }).map((_, index) => (
+                  <div
+                    role="row"
+                    key={`loading-row-${index}`}
+                    aria-hidden
+                    className="grid"
+                    style={gridStyle}
+                  >
+                    {columns.map((column) => (
+                      <div
+                        role="cell"
+                        key={column.key}
+                        className={cn(
+                          "min-w-0 px-3 sm:px-6",
+                          ALIGNMENT[column.align ?? "left"],
+                          column.cellClassName,
+                        )}
+                      >
+                        <Skeleton className="h-4 w-full max-w-45 bg-grey-50" />
+                      </div>
+                    ))}
+                  </div>
+                ))
+              : rows.map((row) => (
+                  <div
+                    role="row"
+                    key={getRowKey(row)}
+                    className={cn("grid", getRowClassName?.(row))}
+                    style={gridStyle}
+                  >
+                    {columns.map((column) => {
+                      const value = (row as Record<string, unknown>)[column.key];
+                      return (
+                        <div
+                          role="cell"
+                          key={column.key}
+                          className={cn(
+                            "body-xsmall-regular min-w-0 px-3 text-black sm:px-6",
+                            ALIGNMENT[column.align ?? "left"],
+                            column.cellClassName,
+                          )}
+                        >
+                          {column.render
+                            ? column.render(row)
+                            : (value as ReactNode)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
           </div>
         </div>
       </div>

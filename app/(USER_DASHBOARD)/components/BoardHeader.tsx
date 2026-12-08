@@ -1,10 +1,10 @@
 "use client";
-import { ArrowDown, NotificationBell } from "@/app/components/svgs/svg";
-import Avatar from "@/app/components/ui/Avatar";
+import { NotificationBell } from "@/app/components/svgs/svg";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { navigation } from "@/config/navigation";
 import { usePathname } from "next/navigation";
 import React from "react";
+import ProfileDropDown from "./ProfileDropDown";
 
 const BoardHeader = () => {
   const pathname = usePathname();
@@ -27,18 +27,7 @@ const BoardHeader = () => {
             <NotificationBell />
         </button>
 
-        <button
-          type="button"
-          aria-label="Account menu"
-          className="flex items-center gap-2.5 rounded-lg sm:border sm:border-[#e7e7e7] sm:py-1.5 sm:pr-3 sm:pl-2"
-        >
-            <Avatar size="md" variant="image" src={'/images/avatar.png'} alt="John Doe" />
-            <span className="hidden flex-col items-start sm:flex">
-                <span className="body-small-medium text-black">John Doe</span>
-                <span className="text-[#7f7f7f] body-xxsmall-regular">Johndoe345@email.com</span>
-            </span>
-            <ArrowDown className="hidden sm:block" />
-        </button>
+        <ProfileDropDown />
       </div>
     </header>
   );

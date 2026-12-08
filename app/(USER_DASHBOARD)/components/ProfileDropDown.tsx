@@ -1,0 +1,170 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
+import Avatar from "@/app/components/ui/Avatar";
+import { ArrowDown } from "@/app/components/svgs/svg";
+import ProfileMenuSheet from "./ProfileMenuSheet";
+import {
+  profileLogoutItem,
+  profileMenuItems,
+} from "./profileMenu.data";
+
+const ProfileDropDown = () => {
+  const [open, setOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 640px)");
+
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setSheetOpen(false);
+      } else {
+        setOpen(false);
+      }
+    };
+
+    desktopQuery.addEventListener("change", handleBreakpointChange);
+
+    return () => {
+      desktopQuery.removeEventListener("change", handleBreakpointChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const LogoutIcon = profileLogoutItem.icon;
+
+  return (
+    <>
+      {/* Mobile trigger */}
+      <button
+        type="button"
+        aria-label="Open account menu"
+        aria-haspopup="dialog"
+        aria-expanded={sheetOpen}
+        onClick={() => {
+          setOpen(false);
+          setSheetOpen(true);
+        }}
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:hidden"
+      >
+        <Avatar
+          size="md"
+          variant="image"
+          src="/images/avatar.png"
+          alt=""
+        />
+      </button>
+
+      <ProfileMenuSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        onNavigate={() => setOpen(false)}
+      />
+
+      {/* Desktop dropdown */}
+      <div className="relative hidden h-14 sm:block sm:w-[220px]">
+        <motion.div
+          aria-label="Account menu"
+          ref={menuRef}
+          layout
+          onClick={() => setOpen(!open)}
+          initial={false}
+          animate={{
+            height: open ? "auto" : "100%",
+            borderRadius: 8,
+            boxShadow: open
+              ? "0 20px 50px rgba(0,0,0,0.15)"
+              : "0 0 0 rgba(0,0,0,0)",
+            translateY: open ? -2 : 0,
+          }}
+          transition={{ duration: 0.1, ease: "easeInOut" }}
+          style={{ transformOrigin: "top" }}
+          className="absolute top-0 left-0 right-0 flex flex-col items-center justify-start gap-2.5 overflow-hidden rounded-md bg-white sm:border sm:border-[#e7e7e7] sm:py-1.5 sm:pr-3 sm:pl-2"
+        >
+          <div className="flex items-center gap-2.5">
+            <Avatar
+              size="md"
+              variant="image"
+              src="/images/avatar.png"
+              alt="John Doe"
+            />
+            <span className="hidden flex-col items-start sm:flex">
+              <span className="body-small-medium text-black">John Doe</span>
+              <span className="text-[#7f7f7f] body-xxsmall-regular">
+                Johndoe345@email.com
+              </span>
+            </span>
+            <ArrowDown className="hidden sm:block" />
+          </div>
+
+          <AnimatePresence>
+            {open && (
+              <motion.ul
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ delay: 0.06 }}
+                className="flex w-full flex-col space-y-1.5 py-2"
+              >
+                {profileMenuItems.map(({ icon: Icon, title, href }) => (
+                  <li key={title}>
+                    <Link
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 body-small-regular text-black hover:bg-grey-50"
+                      href={href}
+                      onClick={() => setOpen(false)}
+                    >
+                      <Icon className="size-5" />
+                      {title}
+                    </Link>
+                  </li>
+                ))}
+                <li aria-hidden="true" className="h-px w-full bg-[#e7e7e7]" />
+                <li>
+                  <Link
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-error-500 body-small-regular hover:bg-blue-50"
+                    href={profileLogoutItem.href}
+                    onClick={() => setOpen(false)}
+                  >
+                    <LogoutIcon className="size-5" />
+                    <span className="text-error-500">
+                      {profileLogoutItem.title}
+                    </span>
+                  </Link>
+                </li>
+              </motion.ul>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </>
+  );
+};
+
+export default ProfileDropDown;

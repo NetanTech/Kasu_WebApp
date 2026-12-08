@@ -32,7 +32,12 @@ const RecommendationActions = ({
     </Menu.Trigger>
 
     <Menu.Portal>
-      <Menu.Positioner sideOffset={6} align="end" className="z-[90]">
+      <Menu.Positioner
+        positionMethod="fixed"
+        sideOffset={6}
+        align="end"
+        className="z-[90]"
+      >
         <Menu.Popup className="min-w-48 origin-[var(--transform-origin)] overflow-hidden rounded-lg border border-[#E0E2E7] bg-white p-1 shadow-[0_4px_30px_0_rgba(46,45,116,0.10)] outline-none transition-[transform,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
           <Menu.Item
             onClick={() => onAction("view", item)}

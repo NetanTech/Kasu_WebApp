@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -44,9 +45,7 @@ const ProfileDropDown = () => {
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
+      if (event.key === "Escape") setOpen(false);
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -89,73 +88,99 @@ const ProfileDropDown = () => {
       />
 
       {/* Desktop dropdown */}
-      <div className="relative hidden h-14 sm:block sm:w-[220px]">
+      <div className="relative hidden h-14 w-[220px] sm:block">
         <motion.div
-          aria-label="Account menu"
           ref={menuRef}
           layout
-          onClick={() => setOpen(!open)}
           initial={false}
           animate={{
-            height: open ? "auto" : "100%",
+            height: open ? "auto" : 56,
             borderRadius: 8,
             boxShadow: open
               ? "0 20px 50px rgba(0,0,0,0.15)"
               : "0 0 0 rgba(0,0,0,0)",
             translateY: open ? -2 : 0,
           }}
-          transition={{ duration: 0.1, ease: "easeInOut" }}
+          transition={{
+            height: {
+              duration: 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            },
+            boxShadow: { duration: 0.2 },
+            translateY: { duration: 0.2 },
+          }}
           style={{ transformOrigin: "top" }}
-          className="absolute top-0 left-0 right-0 flex flex-col items-center justify-start gap-2.5 overflow-hidden rounded-md bg-white sm:border sm:border-[#e7e7e7] sm:py-1.5 sm:pr-3 sm:pl-2"
+          className="absolute top-0 left-0 right-0 z-50 flex flex-col overflow-hidden rounded-md bg-white border border-[#e7e7e7] px-2 py-1.5"
         >
-          <div className="flex items-center gap-2.5">
+          {/* Profile trigger */}
+          <button
+            type="button"
+            aria-label="Toggle account menu"
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+            className="flex h-11 w-full shrink-0 items-center gap-2.5 rounded-md text-left"
+          >
             <Avatar
               size="md"
               variant="image"
               src="/images/avatar.png"
               alt="John Doe"
             />
-            <span className="hidden flex-col items-start sm:flex">
-              <span className="body-small-medium text-black">John Doe</span>
-              <span className="text-[#7f7f7f] body-xxsmall-regular">
+
+            <span className="flex min-w-0 flex-1 flex-col items-start">
+              <span className="body-small-medium text-black">
+                John Doe
+              </span>
+              <span className="text-[#7f7f7f] body-xxsmall-regular truncate max-w-full">
                 Johndoe345@email.com
               </span>
             </span>
-            <ArrowDown className="hidden sm:block" />
-          </div>
 
-          <AnimatePresence>
+            <motion.span
+              animate={{ rotate: open ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+              className="shrink-0"
+            >
+              <ArrowDown />
+            </motion.span>
+          </button>
+
+          {/* Dropdown content */}
+          <AnimatePresence initial={false}>
             {open && (
               <motion.ul
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-                transition={{ delay: 0.06 }}
-                className="flex w-full flex-col space-y-1.5 py-2"
+                exit={{ opacity: 0, y: 6 }}
+                transition={{
+                  duration: 0.18,
+                  delay: 0.04,
+                }}
+                className="flex w-full flex-col gap-1 border-t border-[#eeeeee] mt-2 pt-2 pb-1"
               >
                 {profileMenuItems.map(({ icon: Icon, title, href }) => (
                   <li key={title}>
                     <Link
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 body-small-regular text-black hover:bg-grey-50"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 body-small-regular text-black hover:bg-grey-50 transition-colors"
                       href={href}
                       onClick={() => setOpen(false)}
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-5 shrink-0" />
                       {title}
                     </Link>
                   </li>
                 ))}
-                <li aria-hidden="true" className="h-px w-full bg-[#e7e7e7]" />
+
+                <li aria-hidden="true" className="h-px w-full bg-[#e7e7e7] my-1" />
+
                 <li>
                   <Link
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-error-500 body-small-regular hover:bg-blue-50"
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-error-500 body-small-regular hover:bg-error-50 transition-colors"
                     href={profileLogoutItem.href}
                     onClick={() => setOpen(false)}
                   >
-                    <LogoutIcon className="size-5" />
-                    <span className="text-error-500">
-                      {profileLogoutItem.title}
-                    </span>
+                    <LogoutIcon className="size-5 shrink-0" />
+                    {profileLogoutItem.title}
                   </Link>
                 </li>
               </motion.ul>

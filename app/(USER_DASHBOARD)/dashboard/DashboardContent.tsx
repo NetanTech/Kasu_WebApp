@@ -30,8 +30,8 @@ const DashboardContent = ({
 
   return (
     <div className="flex w-full flex-col items-start gap-8">
-      <DashboardSummary header={header} state={state} />
-      <RevenueAndProfit state={state} />
+      {/* <DashboardSummary header={header} state={state} /> */}
+      {/* <RevenueAndProfit state={state} /> */}
       <BusinessDetailsSection state={state} />
       <KeyRecommendationsTable state={state} />
     </div>

@@ -27,7 +27,7 @@ const CARD_CLASS =
 /** Applies a formatter to numeric stat values; leaves rich content untouched. */
 export function formatStatValue(
   value: React.ReactNode,
-  format?: StatValueFormat
+  format?: StatValueFormat,
 ): React.ReactNode {
   if (typeof value !== "number" || !format) return value;
 
@@ -168,7 +168,7 @@ const StatCard = ({
           ) : null}
         </div>
 
-        <h3 className="font-semibold wrap-break-word">
+        <h3 className=" hidden lg:block font-semibold wrap-break-word">
           {isFallback ? (
             state === "error" ? (
               <span className="text-error-500">--</span>
@@ -179,6 +179,22 @@ const StatCard = ({
             <StatValueTooltip exactValue={exactValue}>
               {formattedValue}
             </StatValueTooltip>
+          ) : (
+            formattedValue
+          )}
+        </h3>
+
+        <h3 className="lg:hidden font-semibold wrap-break-word">
+          {isFallback ? (
+            state === "error" ? (
+              <span className="text-error-500">--</span>
+            ) : (
+              formatNaira(0)
+            )
+          ) : exactValue && exactValue !== formattedValue ? (
+            
+              exactValue
+            
           ) : (
             formattedValue
           )}

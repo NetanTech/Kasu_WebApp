@@ -1,10 +1,36 @@
 // Icon svgs
 
 import React, { useId } from "react";
+import { motion } from "motion/react";
 
 type EyeProps = Omit<React.SVGProps<SVGSVGElement>, "ref"> & {
   slashed?: boolean;
 };
+
+export function CheckCheckIcon({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+    className={ className }
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      color="currentColor"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      { ...props }
+    >
+      <path d="M2 13.2593L4.58579 15.9568C5.25245 16.6523 5.58579 17 6 17C6.41421 17 6.74755 16.6523 7.41421 15.9568L16 7"></path>
+      <path d="M22 7L13 16.3889C12.7274 16.6733 12.5911 16.8155 12.444 16.8915C12.1642 17.0362 11.8358 17.0362 11.556 16.8915C11.409 16.8155 11.2726 16.6733 11 16.3889"></path>
+    </svg>
+  );
+}
 
 export function Eye({ slashed = false, className, ...props }: EyeProps) {
   const maskId = useId();
@@ -295,8 +321,8 @@ export function LogOutIcon({
       stroke-width="1.5"
       stroke-linecap="round"
       stroke-linejoin="round"
-      className={ className }
-      { ...props }
+      className={className}
+      {...props}
     >
       <path d="M15.5 8.04045C15.4588 6.87972 15.3216 6.15451 14.8645 5.58671C14.2114 4.77536 13.0944 4.52064 10.8605 4.01121L9.85915 3.78286C6.4649 3.00882 4.76777 2.6218 3.63388 3.51317C2.5 4.40454 2.5 6.1257 2.5 9.56803V14.432C2.5 17.8743 2.5 19.5955 3.63388 20.4868C4.76777 21.3782 6.4649 20.9912 9.85915 20.2171L10.8605 19.9888C13.0944 19.4794 14.2114 19.2246 14.8645 18.4133C15.3216 17.8455 15.4588 17.1203 15.5 15.9595"></path>
       <path d="M18.5 9.01172C18.5 9.01172 21.5 11.2212 21.5 12.0117C21.5 12.8023 18.5 15.0117 18.5 15.0117M21 12.0117H8.49998"></path>
@@ -1018,9 +1044,11 @@ export function Google({
 }
 
 export function NotificationBell({
+  unread = true,
   className,
   props,
 }: {
+  unread?: boolean
   className?: string;
   props?: React.SVGProps<SVGSVGElement>;
 }) {
@@ -1040,7 +1068,10 @@ export function NotificationBell({
         clipRule="evenodd"
         fill="black"
       />
-      <path
+      <motion.path
+      initial={{ scale: 0 }}
+      animate={{ scale: unread ? 1 : 0 }}
+      transition={{ duration: 0.2 }}
         d="M18.8997 3.30475C18.8997 5.12991 17.4371 6.6095 15.6328 6.6095C13.8285 6.6095 12.3659 5.12991 12.3659 3.30475C12.3659 1.47959 13.8285 0 15.6328 0C17.4371 0 18.8997 1.47959 18.8997 3.30475Z"
         fill="#D42620"
       />

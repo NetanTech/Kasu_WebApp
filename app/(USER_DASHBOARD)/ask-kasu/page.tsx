@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Button from "@/app/components/ui/Button";
 import { cn } from "@/lib/utils";
+import ChatComposer from "./components/composer/ChatComposer";
+import { localSubmitMessage, localUploadFile } from "./components/composer/demoAdapters";
 
 type TimePeriod = "7d" | "30d" | "60d";
 
@@ -16,13 +18,13 @@ const Page = () => {
   const [activePeriod, setActivePeriod] = useState<TimePeriod>("30d");
 
   return (
-    <div className="w-full flex flex-col gap-8 items-start">
+    <div className="w-full flex flex-col gap-8 items-start h-full">
       <div className="flex w-full flex-col gap-5.75 items-stretch">
         <div className="flex flex-col lg:flex-row lg:items-end items-start gap-4 justify-between w-full">
           <div className="flex flex-col gap-2">
-            <h2 className="text-[32px] font-dm-sans font-semibold leading-[40px] tracking-[-0.64px] text-black">
+            <h5 className="text-black font-semibold">
               Ask KASU
-            </h2>
+            </h5>
             <p className="text-sm text-grey-300 leading-5 tracking-[-0.28px]">
               Answers come from your recorded sales and expenses.
             </p>
@@ -51,6 +53,13 @@ const Page = () => {
           </div>
         </div>
       </div>
+
+      <div className="flex-1 w-full h-full" />
+
+      <ChatComposer
+        onSubmit={localSubmitMessage}
+        uploadFile={localUploadFile}
+      />
     </div>
   );
 };

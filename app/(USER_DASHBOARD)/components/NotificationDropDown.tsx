@@ -20,7 +20,6 @@ const notificationTabs = [
   "account",
 ];
 
-
 const NotificationDropDown = () => {
   const [open, setOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -94,52 +93,23 @@ const NotificationDropDown = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="absolute right-0 top-0 z-50 flex flex-col gap-3 p-3 bg-white overflow-hidden"
-            initial={{
-              width: 40,
-              height: 40,
-              borderRadius: 999,
-            }}
-            animate={{
+            className="absolute right-0 top-0 z-50 flex flex-col gap-3 p-3 bg-white overflow-hidden rounded-xl"
+            style={{
               width: 520,
               height: 420,
-              borderRadius: 12,
-            }}
-            exit={{
-              width: 40,
-              height: 40,
-              
-              borderRadius: 999,
-            }}
-            transition={{
-              width: {
-                duration: 0.3,
-                ease: [0.22, 1, 0.36, 1],
-              },
-              height: {
-                duration: 0.3,
-                ease: [0.22, 1, 0.36, 1],
-              },
-              borderRadius: {
-                duration: 0.15,
-              },
-            }}
-            style={{
-              transformOrigin: "top right",
               maxWidth: "calc(100vw - 2rem)",
+              transformOrigin: "top right",
               boxShadow: "0 20px 50px rgba(0,0,0,0.15)",
             }}
+            initial={{ opacity: 0, scale: 0.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.08 }}
+            transition={{
+              opacity: { duration: 0.12 },
+              scale: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+            }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              transition={{
-                duration: 0.2,
-                delay: 0.12,
-              }}
-              className="flex flex-col gap-3 w-full min-w-0 h-full min-h-0"
-            >
+            <div className="flex flex-col gap-3 w-full min-w-0 h-full min-h-0">
               {/* Header */}
               <div className="flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2">
@@ -214,7 +184,7 @@ const NotificationDropDown = () => {
               >
                 View all notifications
               </button>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -35,7 +35,9 @@ const BoardHeader = () => {
   const pathname = usePathname();
   const items = navigation
     .flatMap((g) => g.item)
-    .find((i) => i.href === pathname);
+    .find(
+      (i) => pathname === i.href || pathname.startsWith(`${i.href}/`),
+    );
   return (
     <header className="relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E7E7E7] bg-white py-0 pr-2 pl-4 sm:h-20 sm:pr-3 sm:pl-6 lg:pr-3 lg:pl-8">
       <div className="flex min-w-0 items-center gap-2">

@@ -10,11 +10,13 @@ import { MobileSidebarRouteReset } from "./sidbar/MobileSidebarRouteReset";
 
 const DashboardShell = ({
   children,
+  defaultOpen = true,
 }: {
   children: React.ReactNode;
+  defaultOpen?: boolean;
 }) => {
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={defaultOpen}>
       <MobileSidebarRouteReset />
       <AppSidebar />
 

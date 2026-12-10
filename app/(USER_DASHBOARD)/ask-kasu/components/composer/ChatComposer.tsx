@@ -344,7 +344,7 @@ const ChatComposer = ({
       <div className="flex w-full items-end gap-2">
         <div
           className={cn(
-            "flex min-h-10 min-w-0 flex-1 items-end gap-1 rounded-lg border bg-white px-3 py-[7px] transition-colors",
+            "flex min-h-10 min-w-0 flex-1 items-end gap-1 rounded-lg border px-3 py-[7px] transition-colors",
             isDragging
               ? "border-blue-500 bg-blue-50/40"
               : "border-blue-200 focus-within:border-blue-500",

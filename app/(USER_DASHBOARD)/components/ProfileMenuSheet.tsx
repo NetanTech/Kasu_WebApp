@@ -14,16 +14,22 @@ type ProfileMenuSheetProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onNavigate?: () => void;
+  onLogoutRequest?: () => void;
 };
 
 const ProfileMenuSheet = ({
   open,
   onOpenChange,
   onNavigate,
+  onLogoutRequest,
 }: ProfileMenuSheetProps) => {
   const handleNavigate = () => {
     onOpenChange(false);
     onNavigate?.();
+  };
+
+  const handleLogout = () => {
+    onLogoutRequest?.();
   };
 
   const LogoutIcon = profileLogoutItem.icon;
@@ -88,14 +94,14 @@ const ProfileMenuSheet = ({
 
           <div className="my-2 h-px bg-[#e7e7e7]" />
 
-          <Link
-            href={profileLogoutItem.href}
-            onClick={handleNavigate}
-            className="flex min-h-11 items-center gap-2 rounded-lg px-3 py-2.5 body-small-regular text-error-500 hover:bg-blue-50"
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full min-h-11 items-center gap-2 rounded-lg px-3 py-2.5 body-small-regular text-error-500 hover:bg-error-50"
           >
             <LogoutIcon className="size-5" />
             <span className="text-error-500">{profileLogoutItem.title}</span>
-          </Link>
+          </button>
         </nav>
 
         <div

@@ -12,37 +12,36 @@ export const profileMenuItems = [
   {
     icon: ProfileSettings,
     title: "Profile",
-    href: "/settings",
+    href: "/settings/profile",
   },
   {
     icon: DashboardCircleSettings,
     title: "General",
-    href: "/settings",
+    href: "/settings/general",
   },
   {
     icon: BadgeAlertIcon,
     title: "Alert",
-    href: "/settings",
+    href: "/settings/alert",
   },
   {
     icon: More02Icon,
     title: "Products",
-    href: "/settings",
+    href: "/settings/products",
   },
   {
     icon: Tags,
     title: "Categories",
-    href: "/settings",
+    href: "/settings/categories",
   },
   {
     icon: DataTransferHorizontal,
     title: "Data and Privacy",
-    href: "/settings",
+    href: "/settings/data-and-privacy",
   },
 ];
 
 export const profileLogoutItem = {
   icon: LogOutIcon,
   title: "Logout",
-  href: "/logout",
 };

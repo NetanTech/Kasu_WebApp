@@ -3,19 +3,30 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import Avatar from "@/app/components/ui/Avatar";
 import { ArrowDown } from "@/app/components/svgs/svg";
 import ProfileMenuSheet from "./ProfileMenuSheet";
+import LogoutConfirmModal from "./LogoutConfirmModal";
 import {
   profileLogoutItem,
   profileMenuItems,
 } from "./profileMenu.data";
 
 const ProfileDropDown = () => {
+  const pathName = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const handleLogout = () => {
+    setLogoutOpen(false);
+    setSheetOpen(false);
+    router.replace("/login");
+  };
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 640px)");
@@ -85,6 +96,7 @@ const ProfileDropDown = () => {
         open={sheetOpen}
         onOpenChange={setSheetOpen}
         onNavigate={() => setOpen(false)}
+        onLogoutRequest={() => setLogoutOpen(true)}
       />
 
       {/* Desktop dropdown */}
@@ -161,7 +173,7 @@ const ProfileDropDown = () => {
                 {profileMenuItems.map(({ icon: Icon, title, href }) => (
                   <li key={title}>
                     <Link
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 body-small-regular text-black hover:bg-grey-50 transition-colors"
+                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 body-small-regular ${ pathName === href ? 'bg-blue-500 text-white' : 'text-black hover:bg-grey-50' } transition-colors`}
                       href={href}
                       onClick={() => setOpen(false)}
                     >
@@ -174,20 +186,29 @@ const ProfileDropDown = () => {
                 <li aria-hidden="true" className="h-px w-full bg-[#e7e7e7] my-1" />
 
                 <li>
-                  <Link
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-error-500 body-small-regular hover:bg-error-50 transition-colors"
-                    href={profileLogoutItem.href}
-                    onClick={() => setOpen(false)}
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-error-500 body-small-regular hover:bg-error-50 transition-colors"
+                    onClick={() => {
+                      setOpen(false);
+                      setLogoutOpen(true);
+                    }}
                   >
                     <LogoutIcon className="size-5 shrink-0" />
                     {profileLogoutItem.title}
-                  </Link>
+                  </button>
                 </li>
               </motion.ul>
             )}
           </AnimatePresence>
         </motion.div>
       </div>
+
+      <LogoutConfirmModal
+        open={logoutOpen}
+        onOpenChange={setLogoutOpen}
+        onConfirm={handleLogout}
+      />
     </>
   );
 };

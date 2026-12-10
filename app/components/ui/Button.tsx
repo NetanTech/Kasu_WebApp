@@ -8,7 +8,7 @@ import {
 import { twMerge } from "tailwind-merge";
 
 export type ButtonSize = "sm" | "lg";
-export type ButtonVariant = "primary" | "secondary" | "social";
+export type ButtonVariant = "primary" | "secondary" | "social" | "danger";
 
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> {
@@ -83,6 +83,14 @@ const VARIANTS = {
     'enabled:active:bg-grey-50/50 enabled:active:border-grey-50 enabled:active:text-black',
     'enabled:focus-visible:bg-grey-50/50 enabled:focus-visible:border-grey-300 enabled:focus-visible:text-black',
     'disabled:bg-transparent disabled:border-[#F0F2F5] disabled:text-[#98A2B3]',
+  ].join(" "),
+
+  danger: [
+    "bg-error-500 text-white",
+    "enabled:hover:bg-error-600",
+    "enabled:active:bg-error-700",
+    "enabled:focus-visible:bg-error-700",
+    "disabled:bg-error-100",
   ].join(" "),
 } as const;
 

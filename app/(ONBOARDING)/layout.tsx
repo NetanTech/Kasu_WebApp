@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 const Layout = ({ children }: { children: ReactNode }) => {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-blue-50 px-4 py-8 sm:px-6">
-      <div className="layout-shell flex h-[min(43.75rem,85dvh)] w-full flex-col overflow-hidden rounded-[20px] bg-white">
+    <div className="flex min-h-dvh items-center justify-center bg-white lg:bg-blue-50 lg:px-6 lg:py-8">
+      <div className="layout-shell flex h-dvh w-full flex-col overflow-hidden bg-white lg:h-[min(43.75rem,85dvh)] lg:rounded-[20px]">
         {children}
       </div>
     </div>

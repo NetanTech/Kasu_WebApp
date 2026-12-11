@@ -23,7 +23,7 @@ export default function Logo({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/kasu-logo.png"
+          src="/assets/kasulogo.svg"
           alt=""
           width={40}
           height={40}
@@ -37,7 +37,7 @@ export default function Logo({
     <Link href={href} className={`${logoSizeClassName} ${className}`.trim()}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/assets/KASU.svg"
+        src="/assets/kasulogo.svg"
         alt="KASU"
         width={LOGO_WIDTH}
         height={LOGO_HEIGHT}

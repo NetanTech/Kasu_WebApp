@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google"
+import { DM_Sans, Galdeano } from "next/font/google"
 import "./globals.css";
 import MotionProvider from "./components/ui/MotionProvider";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,12 @@ import { cn } from "@/lib/utils";
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+})
+
+const galdeano = Galdeano({
+  variable: "--font-galdeano",
+  subsets: ["latin"],
+  weight: "400",
 })
 
 export const metadata: Metadata = {
@@ -21,9 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", dmSans.variable, "font-sans")}
+      className={cn("h-full", "antialiased", dmSans.variable, galdeano.variable, "font-sans")}
     >
-      <body className="">
+      <body className="font-dm-sans">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

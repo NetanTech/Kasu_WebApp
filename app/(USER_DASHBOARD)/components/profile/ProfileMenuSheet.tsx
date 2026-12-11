@@ -58,16 +58,11 @@ const ProfileMenuSheet = ({
           </SheetDescription>
 
           <div className="flex items-center gap-3">
-            <Avatar
-              size="md"
-              variant="image"
-              src="/images/avatar.png"
-              alt=""
-            />
+            <Avatar size="md" variant="icon" />
             <div className="flex min-w-0 flex-col">
-              <p className="body-small-medium text-black">John Doe</p>
+              <p className="body-small-medium text-black">My account</p>
               <p className="truncate body-xxsmall-regular text-[#7f7f7f]">
-                Johndoe345@email.com
+                Profile &amp; settings
               </p>
             </div>
           </div>

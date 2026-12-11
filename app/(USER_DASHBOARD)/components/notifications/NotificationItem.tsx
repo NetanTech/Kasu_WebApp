@@ -3,7 +3,7 @@
 
 import { EllipsisVertical } from "lucide-react";
 import { cn } from "cn";
-import {categoryStyles, type Notification } from "@/notifications.data";
+import {categoryStyles, type Notification } from "./notifications.data";
 
 type Props = {
   notification: Notification;

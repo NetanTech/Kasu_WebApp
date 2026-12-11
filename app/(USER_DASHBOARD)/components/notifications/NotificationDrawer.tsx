@@ -1,12 +1,11 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { motion } from "motion/react";
 import { Drawer } from "@base-ui/react/drawer";
 import { CheckCheck, ChevronsUpDown, X } from "lucide-react";
 
 import NotificationItem from "./NotificationItem";
-import type { Notification } from "@/notifications.data";
+import type { Notification } from "./notifications.data";
 import Select from "@/app/components/ui/Select";
 
 const COMPACT_SNAP_POINT = 0.45;
@@ -68,14 +67,6 @@ const NotificationDrawer = ({
     if (nextOpen) {
       setSnapPoint(COMPACT_SNAP_POINT);
     }
-  };
-
-  const expandDrawer = () => {
-    setSnapPoint(EXPANDED_SNAP_POINT);
-  };
-
-  const collapseDrawer = () => {
-    setSnapPoint(COMPACT_SNAP_POINT);
   };
 
   return (
@@ -157,9 +148,9 @@ const NotificationDrawer = ({
                 </div>
 
                 {/* Filters */}
-                <div className="flex items-center justify-between w-full">
+                <div className="flex items-center mb-2 justify-between w-full">
                   <div className="w-30">
-                    <Select value={activeFilter} onChange={(v) =>setActiveFilter(v as "all" | "sales" | 'payments' | "expenses" | 'inventory' | "account") } options={[...filters]} size="sm" chevronIcon={ <ChevronsUpDown size={15}/> }/>
+                    <Select searchable={false}  value={activeFilter} onChange={(v) =>setActiveFilter(v as "all" | "sales" | 'payments' | "expenses" | 'inventory' | "account") } options={[...filters]} size="sm" chevronIcon={ <ChevronsUpDown size={15}/> }/>
                   </div>
 
                   <div className=""/>

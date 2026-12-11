@@ -1,10 +1,12 @@
 "use client";
 
+import { Bell } from "lucide-react";
 import { CheckCheckIcon, NotificationBell } from "@/app/components/svgs/svg";
+import { EmptyState } from "@/app/components/ui/StatePanel";
 import NotificationItem from "./NotificationItem";
 import NotificationSheet from "./NotificationSheet";
 
-import { initialNotifications, type Notification } from "@/notifications.data";
+import { type Notification } from "./notifications.data";
 
 import { cn } from "cn";
 
@@ -20,32 +22,20 @@ const notificationTabs = [
   "account",
 ];
 
-const NotificationDropDown = () => {
+type NotificationDropDownProps = {
+  notifications: Notification[];
+  onMarkRead: (id: number) => void;
+  onMarkAllRead: () => void;
+};
+
+const NotificationDropDown = ({
+  notifications,
+  onMarkRead,
+  onMarkAllRead,
+}: NotificationDropDownProps) => {
   const [open, setOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [filter, setFilter] = useState("all");
-
-  const [notifications, setNotifications] =
-    useState<Notification[]>(initialNotifications);
-
-  const markAllRead = () => {
-    setNotifications((prev) =>
-      prev.map((notification) => ({
-        ...notification,
-        unread: false,
-      })),
-    );
-  };
-
-  const markRead = (id: number) => {
-    setNotifications((prev) =>
-      prev.map((notification) =>
-        notification.id === id
-          ? { ...notification, unread: false }
-          : notification,
-      ),
-    );
-  };
 
   const filteredNotifications =
     filter === "all"
@@ -120,7 +110,7 @@ const NotificationDropDown = () => {
                 </div>
 
                 <button
-                  onClick={markAllRead}
+                  onClick={onMarkAllRead}
                   disabled={!notifications.some((n) => n.unread)}
                   className="body-xsmall-regular flex items-center gap-1.5 disabled:opacity-40"
                 >
@@ -165,13 +155,24 @@ const NotificationDropDown = () => {
 
               {/* Notification List */}
               <div className="flex flex-col flex-1 min-h-0 overflow-y-auto ">
-                {filteredNotifications.slice(0, 4).map((notification) => (
-                  <NotificationItem
-                    key={notification.id}
-                    notification={notification}
-                    onRead={markRead}
+                {filteredNotifications.length > 0 ? (
+                  filteredNotifications
+                    .slice(0, 4)
+                    .map((notification) => (
+                      <NotificationItem
+                        key={notification.id}
+                        notification={notification}
+                        onRead={onMarkRead}
+                      />
+                    ))
+                ) : (
+                  <EmptyState
+                    icon={Bell}
+                    title="No notifications"
+                    description="You're all caught up. New activity will show up here."
+                    className="min-h-0 flex-1 py-6"
                   />
-                ))}
+                )}
               </div>
 
               {/* Footer */}
@@ -195,8 +196,8 @@ const NotificationDropDown = () => {
         notifications={notifications}
         filter={filter}
         onFilterChange={setFilter}
-        onMarkAllRead={markAllRead}
-        onRead={markRead}
+        onMarkAllRead={onMarkAllRead}
+        onRead={onMarkRead}
       />
     </div>
   );

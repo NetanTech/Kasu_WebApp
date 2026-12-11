@@ -84,12 +84,7 @@ const ProfileDropDown = () => {
         }}
         className="inline-flex size-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:hidden"
       >
-        <Avatar
-          size="md"
-          variant="image"
-          src="/images/avatar.png"
-          alt=""
-        />
+        <Avatar size="md" variant="icon" />
       </button>
 
       <ProfileMenuSheet
@@ -132,19 +127,14 @@ const ProfileDropDown = () => {
             onClick={() => setOpen((prev) => !prev)}
             className="flex h-11 w-full shrink-0 items-center gap-2.5 rounded-md text-left"
           >
-            <Avatar
-              size="md"
-              variant="image"
-              src="/images/avatar.png"
-              alt="John Doe"
-            />
+            <Avatar size="md" variant="icon" />
 
             <span className="flex min-w-0 flex-1 flex-col items-start">
               <span className="body-small-medium text-black">
-                John Doe
+                My account
               </span>
               <span className="text-[#7f7f7f] body-xxsmall-regular truncate max-w-full">
-                Johndoe345@email.com
+                Profile &amp; settings
               </span>
             </span>
 

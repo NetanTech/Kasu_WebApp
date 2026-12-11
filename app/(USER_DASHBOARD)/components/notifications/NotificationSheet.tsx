@@ -1,7 +1,6 @@
 
 "use client";
 
-import { CheckCheckIcon } from "@/app/components/svgs/svg";
 import { Bell } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "cn";
@@ -18,7 +17,7 @@ import NotificationItem from "./NotificationItem";
 import {
   notificationTabs,
   type Notification,
-} from "@/notifications.data";
+} from "./notifications.data";
 
 type Props = {
   open: boolean;

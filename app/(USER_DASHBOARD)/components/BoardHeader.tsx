@@ -3,16 +3,18 @@ import { NotificationBell } from "@/app/components/svgs/svg";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { navigation } from "@/config/navigation";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
-import ProfileDropDown from "./ProfileDropDown";
-import NotificationDropDown from "./NotificationDropDown";
-import NotificationDrawer from "./NotificationDrawer";
-import { initialNotifications, type Notification } from "@/notifications.data";
-
+import { useState } from "react";
+import ProfileDropDown from "./profile/ProfileDropDown";
+import NotificationDropDown from "./notifications/NotificationDropDown";
+import NotificationDrawer from "./notifications/NotificationDrawer";
+import {
+  initialNotifications,
+  type Notification,
+} from "./notifications/notifications.data";
 
 const BoardHeader = () => {
   const [notifications, setNotifications] =
-      useState<Notification[]>(initialNotifications);
+    useState<Notification[]>(initialNotifications);
 
   const markAllRead = () => {
     setNotifications((prev) =>
@@ -49,14 +51,22 @@ const BoardHeader = () => {
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-4">
         <div className="hidden lg:block">
-          <NotificationDropDown />
+          <NotificationDropDown
+            notifications={notifications}
+            onMarkRead={markRead}
+            onMarkAllRead={markAllRead}
+          />
         </div>
 
         <div className="lg:hidden">
           <NotificationDrawer
             notifications={notifications}
-            trigger={<NotificationBell
-              unread={notifications.some((n) => n.unread)} className="size-6" />}
+            trigger={
+              <NotificationBell
+                unread={notifications.some((n) => n.unread)}
+                className="size-6"
+              />
+            }
             onMarkRead={markRead}
             onMarkAllRead={markAllRead}
           />

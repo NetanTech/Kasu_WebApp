@@ -9,9 +9,9 @@ export type BusinessProfileValues = {
 };
 
 export const initialBusinessProfile: BusinessProfileValues = {
-  businessName: "John store",
+  businessName: "",
   ownerName: "",
-  businessType: "food-wholesale",
+  businessType: "",
   phone: "",
   email: "",
 };
@@ -28,7 +28,7 @@ export const businessTypeOptions: SelectOption[] = [
 
 export const workspaceSummary = [
   { label: "Plan", value: "Free" },
-  { label: "Sales records", value: "333" },
-  { label: "Expense records", value: "186" },
-  { label: "Customers", value: "8" },
+  { label: "Sales records", value: "—" },
+  { label: "Expense records", value: "—" },
+  { label: "Customers", value: "—" },
 ];

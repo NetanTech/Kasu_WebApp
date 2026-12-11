@@ -21,18 +21,14 @@ const ImportHistoryCard = ({ state = "default" }: ImportHistoryCardProps) => (
             <Skeleton key={index} className="h-12 w-full rounded-lg bg-grey-50" />
           ))}
         </div>
-      ) : state === "empty" ? (
+      ) : state === "error" ? (
+        <ErrorState description="We couldn't load your import history." />
+      ) : (
         <EmptyState
           icon={FileClock}
           title="No imports yet"
           description="Upload a file to get started. Your import runs will be listed here."
         />
-      ) : state === "error" ? (
-        <ErrorState description="We couldn't load your import history." />
-      ) : (
-        <p className="body-medium-regular tracking-[-0.32px] text-grey-300">
-          No imports yet. Upload a file to get started.
-        </p>
       )}
     </div>
   </section>

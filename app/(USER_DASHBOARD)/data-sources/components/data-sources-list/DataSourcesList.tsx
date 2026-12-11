@@ -1,5 +1,4 @@
-import { Database } from "lucide-react";
-import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
+import { ErrorState } from "@/app/components/ui/StatePanel";
 import type { DataState } from "@/app/components/ui/states";
 import { Skeleton } from "@/components/ui/skeleton";
 import BankAndPosCard from "../BankAndPosCard";
@@ -24,15 +23,6 @@ const DataSourcesList = ({ state = "default" }: DataSourcesListProps) => {
     );
   }
 
-  if (state === "empty") {
-    return (
-      <EmptyState
-        icon={Database}
-        title="No data sources connected"
-        description="Upload a file or connect a channel to start bringing records into KASU."
-      />
-    );
-  }
 
   if (state === "error") {
     return <ErrorState description="We couldn't load your data sources." />;

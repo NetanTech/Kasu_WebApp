@@ -1,62 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { Package } from "lucide-react";
 
 import Button from "@/app/components/ui/Button";
 import DataTable, { type DataTableColumn } from "@/app/components/ui/DataTable";
+import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
+import { usePreviewState } from "@/app/components/ui/usePreviewState";
 import AddProductModal from "./AddProductModal";
-
-interface ProductPrice {
-  id: string;
-  product: string;
-  sellingPrice: string;
-  costPrice: string;
-  margin: string;
-  onHand: string;
-}
-
-const products: ProductPrice[] = [
-  {
-    id: "rice",
-    product: "Rice",
-    sellingPrice: "₦89,462",
-    costPrice: "₦85,470",
-    margin: "4%",
-    onHand: "60",
-  },
-  {
-    id: "beans",
-    product: "Beans",
-    sellingPrice: "₦65,460",
-    costPrice: "₦62,271",
-    margin: "5%",
-    onHand: "40",
-  },
-  {
-    id: "palm-oil",
-    product: "Palm oil",
-    sellingPrice: "₦65,460",
-    costPrice: "₦62,271",
-    margin: "5%",
-    onHand: "40",
-  },
-  {
-    id: "flour",
-    product: "Flour",
-    sellingPrice: "₦65,460",
-    costPrice: "₦62,271",
-    margin: "5%",
-    onHand: "40",
-  },
-  {
-    id: "sugar",
-    product: "Sugar",
-    sellingPrice: "₦65,460",
-    costPrice: "₦62,271",
-    margin: "5%",
-    onHand: "40",
-  },
-];
+import { products, type ProductPrice } from "./products.data";
 
 const columns: DataTableColumn<ProductPrice>[] = [
   { key: "product", header: "Product", width: "minmax(200px, 1.6fr)" },
@@ -117,6 +69,7 @@ function PlusIcon() {
 
 const ProductSettings = () => {
   const [addProductOpen, setAddProductOpen] = useState(false);
+  const state = usePreviewState();
 
   return (
     <>
@@ -147,6 +100,18 @@ const ProductSettings = () => {
           minWidth={1040}
           rowGap="gap-3"
           headerClassName="bg-blue-50"
+          state={state}
+          loadingRowCount={5}
+          emptyState={
+            <EmptyState
+              icon={Package}
+              title="No products yet"
+              description="Add a product to track its selling price, cost price, and stock."
+            />
+          }
+          errorState={
+            <ErrorState description="We couldn't load your products." />
+          }
           footer={
             <p className="body-xxsmall-regular text-grey-400">
               Price changes apply to new sales. Past sales keep the price they

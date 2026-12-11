@@ -9,13 +9,13 @@ const PREVIEW_INTERVAL = 1500;
 /**
  * Resolves the state a page should render.
  *
- * - Live routes render `default`.
+ * - Live routes render `empty` by default (no demo data) until backend data is wired.
  * - `previewStates` (prop) or `?preview=states` cycles through every state so
- *   loading, empty, and error views can be reviewed without code changes.
+ *   loading, empty, error, and demo/default views can be reviewed.
  * - `?preview=loading|empty|error|default` pins a single state.
  */
 export function usePreviewState(previewStates = false): DataState {
-  const [state, setState] = useState<DataState>("default");
+  const [state, setState] = useState<DataState>("empty");
 
   useEffect(() => {
     if (typeof window === "undefined") return;

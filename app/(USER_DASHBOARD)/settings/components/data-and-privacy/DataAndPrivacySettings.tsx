@@ -1,7 +1,7 @@
 import Button from "@/app/components/ui/Button";
 
 const privacyDetails = [
-  { label: "Where records live", value: "This demo only" },
+  { label: "Where records live", value: "Local only" },
   { label: "Corrections", value: "Logged, never overwritten" },
   { label: "Connected institutions", value: "None" },
 ];
@@ -23,10 +23,10 @@ const DataAndPrivacySettings = () => {
 
           <div className="flex w-full flex-wrap gap-2">
             <span className="body-medium-regular rounded-lg border border-[#E7E7E7] bg-white px-3 py-2 text-grey-700">
-              Sales (333)
+              Sales (0)
             </span>
             <span className="body-medium-regular rounded-lg border border-[#E7E7E7] bg-white px-3 py-2 text-grey-700">
-              Expenses (186)
+              Expenses (0)
             </span>
           </div>
         </div>
@@ -82,7 +82,7 @@ const DataAndPrivacySettings = () => {
           variant="secondary"
           className="self-start text-grey-300"
         >
-          Reset demo data
+          Reset data
         </Button>
       </section>
     </div>

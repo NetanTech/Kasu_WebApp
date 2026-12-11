@@ -13,14 +13,14 @@ const getTime = () => {
 const Greeting = async () => {
   await connection();
 
-  return <h5 className="font-medium">{getTime()}, John Doe</h5>;
+  return <h5 className="font-medium">{getTime()}</h5>;
 };
 
 const DashboardHeader = () => {
   return (
     <div className="flex flex-col lg:flex-row lg:items-center items-start gap-3 justify-between w-full">
       <div className="flex flex-col gap-2 items-start">
-        <Suspense fallback={<h5 className="font-medium">Hello, John Doe</h5>}>
+        <Suspense fallback={<h5 className="font-medium">Welcome back</h5>}>
           <Greeting />
         </Suspense>
         <p className="body-xsmall-medium text-grey-300">

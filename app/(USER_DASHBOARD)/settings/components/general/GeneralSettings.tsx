@@ -28,7 +28,7 @@ function ChevronDownIcon() {
 }
 
 const businessDetails = [
-  { label: "Business name", value: "Adaeze Stores" },
+  { label: "Business name", value: "—" },
   { label: "Currency", value: "Naira (₦)" },
   { label: "Appearance", value: "Light" },
 ];

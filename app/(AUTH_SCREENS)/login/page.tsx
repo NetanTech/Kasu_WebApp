@@ -14,9 +14,11 @@ import { loginSchema, LoginValues } from "@/app/lib/utils/zodAuthSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 
 const Page = () => {
+  const router = useRouter();
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
@@ -26,7 +28,9 @@ const Page = () => {
     },
   });
 
-  const onSubmit = () => {};
+  const onSubmit = () => {
+    router.push("/onboarding");
+  };
 
   const { submitCount, isSubmitting, errors } = form.formState;
   return (

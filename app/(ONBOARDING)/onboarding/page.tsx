@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   FormProvider,
@@ -43,6 +44,7 @@ const STEP_FIELDS: Record<
 const STEP_X = 16;
 
 const Page = () => {
+  const router = useRouter();
   const [step, setStep] = useState<OnboardingStep>(1);
   const [direction, setDirection] = useState<-1 | 0 | 1>(0);
   const [finished, setFinished] = useState(false);
@@ -104,6 +106,9 @@ const Page = () => {
 
     if (step === 3) {
       setFinished(true);
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 500);
       return;
     }
 

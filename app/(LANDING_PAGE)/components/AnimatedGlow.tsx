@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import clsx from "clsx";
+import { cn } from "@/lib/utils";
 
 export interface AmbientGlowProps {
   /** [blue, lightBlue, warm, base, accent?] used for the sky, clouds and the V. */
@@ -156,8 +156,8 @@ export const AmbientGlow: React.FC<AmbientGlowProps> = ({
   return (
     <section
       ref={sectionRef}
-      className={clsx(
-        "ambient-glow relative isolate w-full min-h-[600px] overflow-hidden",
+      className={cn(
+        "ambient-glow relative isolate w-full overflow-hidden",
         className,
       )}
       style={
@@ -279,7 +279,7 @@ export const AmbientGlow: React.FC<AmbientGlowProps> = ({
 
       {/* Foreground content */}
       {children && (
-        <div className="relative z-10 flex min-h-[600px] w-full flex-col items-center justify-center p-6 sm:p-10">
+        <div className="relative z-10 flex min-h-[inherit] w-full flex-col items-center justify-center">
           {children}
         </div>
       )}

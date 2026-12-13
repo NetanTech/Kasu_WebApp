@@ -10,12 +10,13 @@ export default function Home() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F4F4F4] w-full">
         <Header heroRef={heroRef} />
-        <div className="-mt-20">
+        <div className="">
           <HeroSection heroRef={heroRef} />
         </div>
-        <div className="h-svh w-full relative  overflow-hidden">
-          
-        </div>
+        <div
+          id="how-it-works"
+          className="h-svh w-full relative overflow-hidden scroll-mt-20"
+        ></div>
       </div>
     </MotionConfig>
   );

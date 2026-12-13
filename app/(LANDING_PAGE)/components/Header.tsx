@@ -109,11 +109,7 @@ const Header = ({ heroRef }: HeaderProps) => {
     offset: ["start start", "end start"],
   });
 
-  const backgroundColor = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.9)"],
-  );
+ 
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -129,11 +125,10 @@ const Header = ({ heroRef }: HeaderProps) => {
 
   return (
     <motion.div
-      style={{ backgroundColor }}
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease, delay: 0.1 }}
-      className="sticky z-50 top-0 w-full"
+      className="sticky z-50 top-0 w-full bg-white"
     >
       <div className="relative w-full ">
         {/* Header */}

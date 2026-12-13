@@ -7,13 +7,11 @@ import {
   UserAdd01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
-import { cn } from "@/lib/utils";
 
 type Card = {
   icon: IconSvgElement;
   title: string;
   body: string;
-  highlighted?: boolean;
 };
 
 const cards: Card[] = [
@@ -31,7 +29,6 @@ const cards: Card[] = [
     icon: UserAdd01Icon,
     title: "Business vs personal",
     body: "See how much cash left the business for personal use, without it distorting your operating profit.",
-    highlighted: true,
   },
   {
     icon: PackageIcon,
@@ -47,13 +44,12 @@ const cards: Card[] = [
     icon: Dollar02Icon,
     title: "Inflation-aware growth",
     body: "Find out whether your business is really growing once rising prices are taken out",
-    highlighted: true,
   },
 ];
 
 export default function IntelligenceSection() {
   return (
-    <section id="intelligence" className="w-full scroll-mt-20 bg-[#F9F9F9]">
+    <section id="intelligence" className="w-full scroll-mt-20 bg-white">
       <div className="mx-auto flex w-full max-w-[90rem] flex-col items-center px-[clamp(1.25rem,4.23vw,6rem)] py-[clamp(2.5rem,4.23vw,6rem)]">
         {/* Header */}
         <div className="flex w-full max-w-[49.875rem] flex-col items-center gap-4 text-center">
@@ -71,10 +67,7 @@ export default function IntelligenceSection() {
           {cards.map((card) => (
             <li
               key={card.title}
-              className={cn(
-                "flex flex-col gap-2 rounded-lg border border-[#E7E7E7] p-[clamp(1rem,0.83rem_+_0.83vw,1.5rem)] lg:min-h-[12.5rem]",
-                card.highlighted && "bg-white",
-              )}
+              className="flex flex-col gap-2 rounded-lg border border-[#E7E7E7] bg-white p-[clamp(1rem,0.83rem_+_0.83vw,1.5rem)] lg:min-h-[12.5rem]"
             >
               <span className="flex size-[clamp(2rem,1.85rem_+_0.83vw,2.5rem)] items-center justify-center rounded bg-blue-50 text-blue-400">
                 <HugeiconsIcon

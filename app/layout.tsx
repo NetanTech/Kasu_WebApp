@@ -10,7 +10,7 @@ const dmSans = DM_Sans({
 })
 
 const galdeano = Galdeano({
-  variable: "--font-galdeano",
+  variable: "--font-galdeano-face",
   subsets: ["latin"],
   weight: "400",
 })

@@ -116,7 +116,7 @@ body {
   --color-green-800: #085322;
   --color-green-900: #063f1a;
 
-  --font-galdeano: "var(--font-galdeano)";
+  --font-galdeano: var(--font-galdeano-face);
 }
 
 @layer components {

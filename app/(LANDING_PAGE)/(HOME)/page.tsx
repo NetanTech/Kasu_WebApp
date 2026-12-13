@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import Header from "../components/Header";
 import HeroSection from "./components/HeroSection";
 import HowItWorksSection from "./components/HowItWorksSection";
+import IntelligenceSection from "./components/IntelligenceSection";
 import { useRef } from "react";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
           <HeroSection heroRef={heroRef} />
         </div>
         <HowItWorksSection />
+        <IntelligenceSection />
       </div>
     </MotionConfig>
   );

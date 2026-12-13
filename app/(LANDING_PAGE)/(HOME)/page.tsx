@@ -2,6 +2,7 @@
 import { MotionConfig } from "motion/react";
 import Header from "../components/Header";
 import HeroSection from "./components/HeroSection";
+import HowItWorksSection from "./components/HowItWorksSection";
 import { useRef } from "react";
 
 export default function Home() {
@@ -13,10 +14,7 @@ export default function Home() {
         <div className="">
           <HeroSection heroRef={heroRef} />
         </div>
-        <div
-          id="how-it-works"
-          className="h-svh w-full relative overflow-hidden scroll-mt-20"
-        ></div>
+        <HowItWorksSection />
       </div>
     </MotionConfig>
   );

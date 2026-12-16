@@ -3,16 +3,23 @@ import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { DataState } from "@/app/components/ui/states";
 import { formatNaira } from "@/lib/formatters";
-import { bestSellingProducts } from "./bestSellingProducts.data";
+import {
+  bestSellingProducts as demoProducts,
+  type BestSellingProduct,
+} from "./bestSellingProducts.data";
 
 type BestSellingProductListProps = {
   state?: DataState;
+  products?: BestSellingProduct[];
 };
 
 const BestSellingProductList = ({
   state = "default",
+  products,
 }: BestSellingProductListProps) => {
-  if (state === "empty") {
+  const rows = products ?? demoProducts;
+
+  if (state === "empty" || (state === "default" && rows.length === 0)) {
     return (
       <EmptyState
         icon={Package}
@@ -53,7 +60,7 @@ const BestSellingProductList = ({
 
   return (
     <div className="flex w-full flex-col gap-6 lg:gap-10.5">
-      {bestSellingProducts.map((product) => (
+      {rows.map((product) => (
         <div key={product.id} className="flex w-full flex-col gap-1.5">
           <div className="flex w-full items-start justify-between gap-4">
             <div className="flex min-w-0 items-center gap-2">

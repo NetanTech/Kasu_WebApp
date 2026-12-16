@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
+import RequireAuth from "../components/auth/RequireAuth";
 import DashboardShell from "../components/layout/DashboardShell";
 import {
   getSidebarOpenFromCookie,
@@ -15,7 +16,9 @@ const Layout = async ({ children }: { children: ReactNode }) => {
   );
 
   return (
-    <DashboardShell defaultOpen={defaultOpen}>{children}</DashboardShell>
+    <RequireAuth>
+      <DashboardShell defaultOpen={defaultOpen}>{children}</DashboardShell>
+    </RequireAuth>
   );
 };
 

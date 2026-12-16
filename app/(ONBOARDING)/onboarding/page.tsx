@@ -10,6 +10,9 @@ import {
   type FieldPath,
 } from "react-hook-form";
 import { authExit } from "@/app/components/animations/auth";
+import { ApiError } from "@/app/lib/api/client";
+import { createBusiness } from "@/app/lib/api/businesses";
+import { authEnabled } from "@/app/lib/api/config";
 import {
   onboardingSchema,
   type OnboardingValues,
@@ -49,6 +52,8 @@ const Page = () => {
   const [direction, setDirection] = useState<-1 | 0 | 1>(0);
   const [finished, setFinished] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -71,6 +76,34 @@ const Page = () => {
   const goToStep = (next: OnboardingStep) => {
     setDirection(next > step ? 1 : -1);
     setStep(next);
+  };
+
+  const finishOnboarding = async (values: OnboardingValues) => {
+    setApiError(null);
+
+    if (!authEnabled()) {
+      setFinished(true);
+      setTimeout(() => router.push("/dashboard"), 500);
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await createBusiness({
+        name: values.businessName.trim(),
+        sector: values.businessTypes.join(", ") || null,
+      });
+      setFinished(true);
+      setTimeout(() => router.push("/dashboard"), 500);
+    } catch (err) {
+      setApiError(
+        err instanceof ApiError
+          ? err.message
+          : "Could not create your business. Try again.",
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -105,10 +138,7 @@ const Page = () => {
     }
 
     if (step === 3) {
-      setFinished(true);
-      setTimeout(() => {
-        router.push("/dashboard");
-      }, 500);
+      await finishOnboarding(form.getValues());
       return;
     }
 
@@ -119,6 +149,22 @@ const Page = () => {
     if (step > 1) {
       goToStep((step - 1) as OnboardingStep);
     }
+  };
+
+  const handleSkip = async () => {
+    // Skipping still needs a business name when talking to the API.
+    if (authEnabled()) {
+      const ok = await form.trigger(["businessName"]);
+      if (!ok) {
+        setStep(1);
+        setAttempt((count) => count + 1);
+        return;
+      }
+      await finishOnboarding(form.getValues());
+      return;
+    }
+    setFinished(true);
+    setTimeout(() => router.push("/dashboard"), 500);
   };
 
   const businessName = form.getValues("businessName").trim();
@@ -166,13 +212,20 @@ const Page = () => {
                     {step === 2 && <SecondStep />}
                     {step === 3 && <ThirdStep />}
                   </motion.div>
+
+                  {apiError ? (
+                    <p className="text-center text-sm text-red-600" role="alert">
+                      {apiError}
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
               <OnboardingFooter
                 step={step}
                 onBack={handleBack}
-                onSkip={() => setFinished(true)}
+                onSkip={handleSkip}
+                saving={saving}
               />
             </form>
           </FormProvider>

@@ -19,10 +19,11 @@ import Link from "next/link";
 import { Controller, useForm, useWatch } from "react-hook-form";
 
 export interface SignupFormProps {
-  onSubmit: () => void;
+  onSubmit: (values: SignUpValues) => void | Promise<void>;
+  apiError?: string | null;
 }
 
-const SignupForm = ({ onSubmit }: SignupFormProps) => {
+const SignupForm = ({ onSubmit, apiError }: SignupFormProps) => {
   const form = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
     mode: "onTouched",
@@ -111,6 +112,16 @@ const SignupForm = ({ onSubmit }: SignupFormProps) => {
               />
             </motion.div>
           </motion.div>
+
+          {apiError ? (
+            <motion.p
+              variants={authItem}
+              className="text-center text-sm text-red-600"
+              role="alert"
+            >
+              {apiError}
+            </motion.p>
+          ) : null}
 
           <motion.div variants={authItem}>
             <Button

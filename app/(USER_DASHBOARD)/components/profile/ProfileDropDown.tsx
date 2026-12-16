@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import Avatar from "@/app/components/ui/Avatar";
 import { ArrowDown } from "@/app/components/svgs/svg";
+import { logout } from "@/app/lib/api/auth";
 import ProfileMenuSheet from "./ProfileMenuSheet";
 import LogoutConfirmModal from "./LogoutConfirmModal";
 import {
@@ -25,6 +26,7 @@ const ProfileDropDown = () => {
   const handleLogout = () => {
     setLogoutOpen(false);
     setSheetOpen(false);
+    logout();
     router.replace("/login");
   };
 

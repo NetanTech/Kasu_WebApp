@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import type { DashboardPayload } from "@/app/lib/api/dashboard";
 import BusinessHealthScore from "./BusinessHealthScore";
 import BusinessVsPersonalCard from "./BusinessVsPersonalCard";
 import InflationGrowthCard from "./InflationGrowthCard";
@@ -10,12 +11,14 @@ import type {
 type BusinessDetailsSectionProps = {
   state?: BusinessDetailState;
   states?: BusinessDetailsStateMap;
+  data?: DashboardPayload | null;
   className?: string;
 };
 
 const BusinessDetailsSection = ({
   state = "default",
   states,
+  data,
   className,
 }: BusinessDetailsSectionProps) => {
   return (
@@ -27,9 +30,16 @@ const BusinessDetailsSection = ({
     >
       <BusinessVsPersonalCard
         state={states?.businessVsPersonal ?? state}
+        data={data?.business_vs_personal}
       />
-      <BusinessHealthScore state={states?.health ?? state} />
-      <InflationGrowthCard state={states?.inflation ?? state} />
+      <BusinessHealthScore
+        state={states?.health ?? state}
+        data={data?.health}
+      />
+      <InflationGrowthCard
+        state={states?.inflation ?? state}
+        data={data?.inflation}
+      />
     </div>
   );
 };

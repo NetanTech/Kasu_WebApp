@@ -2,14 +2,18 @@ import type { DataState } from "@/app/components/ui/states";
 import RecentSalesFooter from "./RecentSalesFooter";
 import RecentSalesHeader from "./RecentSalesHeader";
 import RecentSalesTable from "./RecentSalesTable";
-import { recentSales } from "./recentSales.data";
+import type { RecentSale } from "./recentSales.data";
 
 type RecentSalesCardProps = {
   state?: DataState;
+  sales?: RecentSale[];
 };
 
-const RecentSalesCard = ({ state = "default" }: RecentSalesCardProps) => {
-  const showFooter = state === "default";
+const RecentSalesCard = ({
+  state = "default",
+  sales = [],
+}: RecentSalesCardProps) => {
+  const showFooter = state === "default" && sales.length > 0;
 
   return (
     <section
@@ -20,7 +24,7 @@ const RecentSalesCard = ({ state = "default" }: RecentSalesCardProps) => {
       <div className="flex w-full flex-col gap-6">
         <div className="flex w-full flex-col gap-4">
           <RecentSalesHeader />
-          <RecentSalesTable sales={recentSales} state={state} />
+          <RecentSalesTable sales={sales} state={state} />
         </div>
         {showFooter ? <RecentSalesFooter /> : null}
       </div>

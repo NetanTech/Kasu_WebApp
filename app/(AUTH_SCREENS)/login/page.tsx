@@ -10,15 +10,20 @@ import Button from "@/app/components/ui/Button";
 import Button2Icons from "@/app/components/ui/Button2Icons";
 import EmailField from "@/app/components/ui/EmailField";
 import TextField from "@/app/components/ui/Textfield";
+import { ApiError } from "@/app/lib/api/client";
+import { login, routeAfterAuth } from "@/app/lib/api/auth";
+import { authEnabled } from "@/app/lib/api/config";
 import { loginSchema, LoginValues } from "@/app/lib/utils/zodAuthSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 const Page = () => {
   const router = useRouter();
+  const [apiError, setApiError] = useState<string | null>(null);
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     mode: "onTouched",
@@ -28,8 +33,20 @@ const Page = () => {
     },
   });
 
-  const onSubmit = () => {
-    router.push("/onboarding");
+  const onSubmit = async (values: LoginValues) => {
+    setApiError(null);
+    if (!authEnabled()) {
+      router.push("/onboarding");
+      return;
+    }
+    try {
+      await login({ email: values.email, password: values.password });
+      router.push(await routeAfterAuth());
+    } catch (err) {
+      setApiError(
+        err instanceof ApiError ? err.message : "Could not sign in. Try again.",
+      );
+    }
   };
 
   const { submitCount, isSubmitting, errors } = form.formState;
@@ -100,6 +117,16 @@ const Page = () => {
               />
             </motion.div>
           </motion.div>
+
+          {apiError ? (
+            <motion.p
+              variants={authItem}
+              className="text-center text-sm text-red-600"
+              role="alert"
+            >
+              {apiError}
+            </motion.p>
+          ) : null}
 
           <motion.div variants={authItem}>
             <Button

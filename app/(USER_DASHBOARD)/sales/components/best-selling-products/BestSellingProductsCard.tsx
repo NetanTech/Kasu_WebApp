@@ -1,13 +1,16 @@
 import { ArrowRight } from "@/app/components/svgs/svg";
 import type { DataState } from "@/app/components/ui/states";
 import BestSellingProductList from "./BestSellingProductList";
+import type { BestSellingProduct } from "./bestSellingProducts.data";
 
 type BestSellingProductsCardProps = {
   state?: DataState;
+  products?: BestSellingProduct[];
 };
 
 const BestSellingProductsCard = ({
   state = "default",
+  products,
 }: BestSellingProductsCardProps) => (
   <section
     aria-labelledby="best-selling-products-heading"
@@ -24,58 +27,20 @@ const BestSellingProductsCard = ({
             Best-selling products
           </h2>
           <p className="body-xsmall-regular text-grey-300">
-            Top contributors to October gross turnover
+            Top contributors to this period&apos;s revenue
           </p>
         </div>
 
-        <a
-          href="#"
-          className="flex shrink-0 items-center gap-0.5 body-xsmall-medium text-blue-500 outline-none focus-visible:underline focus-visible:underline-offset-4"
-        >
-          View all
+        <span className="flex shrink-0 items-center gap-0.5 body-xsmall-medium text-grey-300">
+          Top {Math.min(products?.length ?? 0, 5) || "—"}
           <span aria-hidden="true" className="inline-flex">
-            <ArrowRight size={8} className="text-blue-500" />
+            <ArrowRight size={8} className="text-grey-300" />
           </span>
-        </a>
+        </span>
       </div>
 
-      <BestSellingProductList state={state} />
+      <BestSellingProductList state={state} products={products} />
     </div>
-
-    {state === "default" ? (
-      <div className="flex w-full flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-xl bg-[#F4F4F2] px-4 py-4">
-        <div className="flex min-w-0 items-center gap-2">
-          {/* Mock icon — replace with the production icon when available. */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="size-4 shrink-0 text-blue-500"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          >
-            <rect x="2" y="3" width="12" height="11" rx="2" />
-            <path d="M2 6.5h12M5 2v3M11 2v3" />
-            <path
-              d="m6 10.5 1.5 1.5L10.5 9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-
-          <p className="body-xsmall-medium text-black">
-            Rice stock running low (8 bags left)
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="shrink-0 rounded-lg border border-[#e7e7e7] px-4 py-3 body-xsmall-medium text-black outline-none focus-visible:underline focus-visible:underline-offset-4"
-        >
-          Reorder
-        </button>
-      </div>
-    ) : null}
   </section>
 );
 

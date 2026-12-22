@@ -46,7 +46,12 @@ function toExpenseEntry(txn: Transaction): ExpenseEntry {
     date: date.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }),
     description: txn.description || txn.counterparty_name || txn.category || "Expense",
     category: txn.category ? capitalise(txn.category) : "Uncategorised",
-    type: txn.kind === "personal_expense" ? "Personal" : "Business",
+    type:
+      txn.kind === "personal_expense"
+        ? "Personal"
+        : txn.kind === "owner_withdrawal"
+          ? "Owner withdrawal"
+          : "Business",
     amount: transactionAmountNaira(txn),
   };
 }

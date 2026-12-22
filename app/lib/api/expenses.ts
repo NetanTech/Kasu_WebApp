@@ -19,10 +19,10 @@ async function businessPath(suffix = ""): Promise<string> {
   return `/v1/businesses/${id}${suffix}`;
 }
 
-/** Business and personal expenses together, newest first. The API filters one kind at a time. */
+/** Business expenses, personal spending and owner withdrawals together, newest first. The API filters one kind at a time. */
 export async function listExpenses(limit = 50): Promise<Transaction[]> {
   const path = await businessPath("/transactions");
-  const kinds: ExpenseKind[] = ["expense", "personal_expense"];
+  const kinds = ["expense", "personal_expense", "owner_withdrawal"];
   const pages = await Promise.all(
     kinds.map((kind) => {
       const params = new URLSearchParams({ kind, limit: String(limit) });

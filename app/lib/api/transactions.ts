@@ -19,6 +19,7 @@ export type Transaction = {
   counterparty_id: string | null;
   counterparty_name: string | null;
   description: string | null;
+  category: string | null;
   channel: string | null;
   location: string | null;
   occurred_time: string | null;

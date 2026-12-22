@@ -12,18 +12,22 @@ import {
   expenseFilters,
   filterExpenses,
   recentOutflows,
+  type ExpenseEntry,
   type ExpenseFilter,
 } from "./recentOutflow.data";
 
 type RecentOutflowLedgerProps = {
   state?: DataState;
+  /** Live rows from the API. When omitted, the ledger shows the demo data. */
+  items?: ExpenseEntry[];
 };
 
 const RecentOutflowLedger = ({
   state = "default",
+  items,
 }: RecentOutflowLedgerProps) => {
   const [activeFilter, setActiveFilter] = useState<ExpenseFilter>("All");
-  const expenses = filterExpenses(recentOutflows, activeFilter);
+  const expenses = filterExpenses(items ?? recentOutflows, activeFilter);
 
   return (
     <section

@@ -109,3 +109,7 @@ export function formatRelativeTime(date: Date | string): string {
 
   return formatDate(d);
 }
+/** Label for the default period the analytics endpoints use: the current calendar month. */
+export function currentMonthLabel(now: Date = new Date()): string {
+  return `This Month (${now.toLocaleDateString("en-GB", { month: "long" })})`;
+}

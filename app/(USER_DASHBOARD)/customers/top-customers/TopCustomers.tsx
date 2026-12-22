@@ -3,10 +3,12 @@ import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { DataState } from "@/app/components/ui/states";
 import CustomerStat from "./CustomerStat";
-import { topCustomers } from "./topCustomers.data";
+import { topCustomers, type TopCustomer } from "./topCustomers.data";
 
 type TopCustomersProps = {
   state?: DataState;
+  /** Live rankings from the API. When omitted, the card shows the demo rankings. */
+  items?: TopCustomer[];
 };
 
 const CustomerListSkeleton = () => (
@@ -23,7 +25,7 @@ const CustomerListSkeleton = () => (
   </div>
 );
 
-const TopCustomers = ({ state = "default" }: TopCustomersProps) => (
+const TopCustomers = ({ state = "default", items }: TopCustomersProps) => (
   <div
     aria-busy={state === "loading"}
     className="p-5 bg-white border border-grey-50 rounded-xl flex flex-col gap-5 w-full lg:col-span-2"
@@ -45,7 +47,7 @@ const TopCustomers = ({ state = "default" }: TopCustomersProps) => (
       <ErrorState description="We couldn't load your top customers." />
     ) : (
       <div className="flex flex-col w-full gap-6">
-        {topCustomers.map((customer) => (
+        {(items ?? topCustomers).map((customer) => (
           <CustomerStat key={customer.name} {...customer} />
         ))}
       </div>

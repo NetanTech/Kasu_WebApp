@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { isDataState, type DataState } from "./states";
 
 const PREVIEW_CYCLE: DataState[] = ["loading", "empty", "error", "default"];
@@ -46,4 +46,18 @@ export function usePreviewState(previewStates = false): DataState {
   }, [previewStates]);
 
   return state;
+}
+
+const noopSubscribe = () => () => {};
+
+/**
+ * True when the page should show demo/preview data: the `previewStates` prop or any
+ * `?preview=` value. Reads the URL without an effect; the server render uses the prop only.
+ */
+export function usePreviewMode(previewStates = false): boolean {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => previewStates || new URLSearchParams(window.location.search).has("preview"),
+    () => previewStates,
+  );
 }

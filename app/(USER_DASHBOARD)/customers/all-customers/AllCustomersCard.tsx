@@ -2,13 +2,15 @@ import { Users } from "lucide-react";
 import DataTable from "@/app/components/ui/DataTable";
 import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
 import type { DataState } from "@/app/components/ui/states";
-import { customerColumns, customers } from "./allCustomers.data";
+import { customerColumns, customers, type Customer } from "./allCustomers.data";
 
 type AllCustomersCardProps = {
   state?: DataState;
+  /** Live customers from the API. When omitted, the table shows the demo customers. */
+  items?: Customer[];
 };
 
-const AllCustomersCard = ({ state = "default" }: AllCustomersCardProps) => (
+const AllCustomersCard = ({ state = "default", items }: AllCustomersCardProps) => (
   <section
     aria-labelledby="all-customers-heading"
     aria-busy={state === "loading"}
@@ -21,7 +23,7 @@ const AllCustomersCard = ({ state = "default" }: AllCustomersCardProps) => (
     <DataTable
       ariaLabel="All customers"
       columns={customerColumns}
-      rows={customers}
+      rows={items ?? customers}
       getRowKey={(customer) => customer.id}
       minWidth={1038}
       state={state}

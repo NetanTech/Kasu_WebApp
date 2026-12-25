@@ -5,13 +5,23 @@ import type { DataState } from "@/app/components/ui/states";
 import { recommendation } from "./restockRecommendations.data";
 import RestockHighlight from "./RestockHighlight";
 
+type RestockNote = {
+  text: string;
+  sub: string;
+};
+
 type RestockRecommendationsProps = {
   state?: DataState;
+  /** Live restock notes. When omitted, the card shows the demo notes. */
+  items?: RestockNote[];
 };
 
 const RestockRecommendations = ({
   state = "default",
-}: RestockRecommendationsProps) => (
+  items,
+}: RestockRecommendationsProps) => {
+  const notes = items ?? recommendation;
+  return (
   <section
     aria-labelledby="restock-recommendations"
     aria-busy={state === "loading"}
@@ -44,12 +54,13 @@ const RestockRecommendations = ({
       <ErrorState description="We couldn't load restock recommendations." />
     ) : (
       <div className="flex w-full flex-col gap-3.75">
-        {recommendation.map((rec) => (
+        {notes.map((rec) => (
           <RestockHighlight key={rec.text} text={rec.text} sub={rec.sub} />
         ))}
       </div>
     )}
   </section>
-);
+  );
+};
 
 export default RestockRecommendations;

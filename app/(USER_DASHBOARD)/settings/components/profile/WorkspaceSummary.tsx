@@ -1,8 +1,12 @@
 import Button from "@/app/components/ui/Button";
 
-import { workspaceSummary } from "./profile.data";
+import { workspaceSummary, type WorkspaceSummaryItem } from "./profile.data";
 
-const WorkspaceSummary = () => (
+const WorkspaceSummary = ({
+  items = workspaceSummary,
+}: {
+  items?: WorkspaceSummaryItem[];
+}) => (
   <section className="flex w-full min-w-0 flex-col gap-6 rounded-[10px] border border-[#E7E7E7] bg-[#F9F9F9] p-4 sm:p-6">
     <div className="flex w-full flex-col gap-6">
       <h3 className="text-[20px] leading-7 font-medium tracking-[-0.02em] text-black md:text-[24px] md:leading-8">
@@ -10,7 +14,7 @@ const WorkspaceSummary = () => (
       </h3>
 
       <dl className="flex w-full flex-col gap-6">
-        {workspaceSummary.map(({ label, value }) => (
+        {items.map(({ label, value }) => (
           <div
             key={label}
             className="flex w-full items-center justify-between gap-4"

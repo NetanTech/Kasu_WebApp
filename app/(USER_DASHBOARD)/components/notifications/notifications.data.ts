@@ -53,12 +53,13 @@ export const categoryStyles: Record<
 };
 
 export type Notification = {
-  id: number;
+  id: string;
   title: string;
   description: string;
   time: string;
   category: NotificationCategory;
   unread?: boolean;
+  href?: string;
 };
 
 // Starts empty; replace with notifications fetched from the backend.

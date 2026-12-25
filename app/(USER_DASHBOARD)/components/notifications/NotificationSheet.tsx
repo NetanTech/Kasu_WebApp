@@ -26,7 +26,7 @@ type Props = {
   filter: string;
   onFilterChange: (filter: string) => void;
   onMarkAllRead: () => void;
-  onRead: (id: number) => void;
+  onRead: (id: string) => void;
 };
 
 const NotificationSheet = ({

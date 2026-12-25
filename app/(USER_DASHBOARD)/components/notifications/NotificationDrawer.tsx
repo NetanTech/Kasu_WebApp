@@ -26,7 +26,7 @@ type FilterValue = (typeof filters)[number]["value"];
 interface NotificationDrawerProps {
   notifications: Notification[];
   trigger: ReactNode;
-  onMarkRead?: (id: number) => void;
+  onMarkRead?: (id: string) => void;
   onMarkAllRead?: () => void;
 }
 

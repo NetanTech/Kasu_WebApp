@@ -7,7 +7,7 @@ import {categoryStyles, type Notification } from "./notifications.data";
 
 type Props = {
   notification: Notification;
-  onRead?: (id: number) => void;
+  onRead?: (id: string) => void;
 };
 
 const NotificationItem = ({ notification, onRead }: Props) => {

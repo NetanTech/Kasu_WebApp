@@ -17,6 +17,8 @@ export interface SalesPoint {
 
 interface SalesChartProps {
   data: SalesPoint[];
+  /** Live data has no fixed ceiling, so the axis scales to the figures. Demo data keeps 0–5M. */
+  autoDomain?: boolean;
 }
 
 function ChartTooltip({
@@ -48,7 +50,7 @@ function ChartTooltip({
   );
 }
 
-const SalesTrendChart = ({ data }: SalesChartProps) => {
+const SalesTrendChart = ({ data, autoDomain = false }: SalesChartProps) => {
   // useId returns colons, which break url(#...) references.
   const uid = useId().replace(/:/g, "");
   const salesId = `rev-${uid}`;
@@ -93,8 +95,8 @@ const SalesTrendChart = ({ data }: SalesChartProps) => {
             axisLine={false}
             tickLine={false}
             width={40}
-            domain={[0, 5_000_000]}
-            ticks={[0, 1_000_000, 2_000_000, 3_000_000, 4_000_000, 5_000_000]}
+            domain={autoDomain ? [0, "auto"] : [0, 5_000_000]}
+            ticks={autoDomain ? undefined : [0, 1_000_000, 2_000_000, 3_000_000, 4_000_000, 5_000_000]}
             tickFormatter={formatCompactNumber}
             tick={{ fill: "var(--color-grey-300)", fontSize: 12 }}
           />

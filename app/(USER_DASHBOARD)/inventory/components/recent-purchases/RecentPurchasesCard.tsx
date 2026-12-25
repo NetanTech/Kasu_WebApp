@@ -2,13 +2,18 @@ import { ShoppingCart } from "lucide-react";
 import DataTable from "@/app/components/ui/DataTable";
 import { EmptyState, ErrorState } from "@/app/components/ui/StatePanel";
 import type { DataState } from "@/app/components/ui/states";
-import { purchaseColumns, purchases } from "./recentPurchases.data";
+import { purchaseColumns, purchases, type Purchase } from "./recentPurchases.data";
 
 type RecentPurchasesCardProps = {
   state?: DataState;
+  /** Live purchase rows. When omitted, the table shows the demo rows. */
+  items?: Purchase[];
 };
 
-const RecentPurchasesCard = ({ state = "default" }: RecentPurchasesCardProps) => (
+const RecentPurchasesCard = ({
+  state = "default",
+  items,
+}: RecentPurchasesCardProps) => (
   <section
     aria-labelledby="recent-purchases-heading"
     aria-busy={state === "loading"}
@@ -21,7 +26,7 @@ const RecentPurchasesCard = ({ state = "default" }: RecentPurchasesCardProps) =>
     <DataTable
       ariaLabel="Recent purchases"
       columns={purchaseColumns}
-      rows={purchases}
+      rows={items ?? purchases}
       getRowKey={(purchase) => purchase.id}
       rowGap="gap-7"
       headerClassName="bg-blue-50"

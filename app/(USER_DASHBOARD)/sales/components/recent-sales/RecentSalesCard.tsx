@@ -7,11 +7,22 @@ import type { RecentSale } from "./recentSales.data";
 type RecentSalesCardProps = {
   state?: DataState;
   sales?: RecentSale[];
+  /** Total sales for the period, shown in the footer. */
+  total?: number;
+  showingAll?: boolean;
+  onViewAll?: () => void;
+  onExport?: () => void;
+  exporting?: boolean;
 };
 
 const RecentSalesCard = ({
   state = "default",
   sales = [],
+  total,
+  showingAll = false,
+  onViewAll,
+  onExport,
+  exporting = false,
 }: RecentSalesCardProps) => {
   const showFooter = state === "default" && sales.length > 0;
 
@@ -23,10 +34,17 @@ const RecentSalesCard = ({
     >
       <div className="flex w-full flex-col gap-6">
         <div className="flex w-full flex-col gap-4">
-          <RecentSalesHeader />
+          <RecentSalesHeader showingAll={showingAll} onViewAll={onViewAll} />
           <RecentSalesTable sales={sales} state={state} />
         </div>
-        {showFooter ? <RecentSalesFooter /> : null}
+        {showFooter ? (
+          <RecentSalesFooter
+            shown={sales.length}
+            total={total ?? sales.length}
+            onExport={onExport}
+            exporting={exporting}
+          />
+        ) : null}
       </div>
     </section>
   );

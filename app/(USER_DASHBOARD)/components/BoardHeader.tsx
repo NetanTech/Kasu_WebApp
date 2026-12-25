@@ -2,8 +2,14 @@
 import { NotificationBell } from "@/app/components/svgs/svg";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { navigation } from "@/config/navigation";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { authEnabled } from "@/app/lib/api/config";
+import {
+  listNotifications,
+  openNotification,
+  type InboxNotification,
+} from "@/app/lib/api/notifications";
 import ProfileDropDown from "./profile/ProfileDropDown";
 import NotificationDropDown from "./notifications/NotificationDropDown";
 import NotificationDrawer from "./notifications/NotificationDrawer";
@@ -12,28 +18,86 @@ import {
   type Notification,
 } from "./notifications/notifications.data";
 
+function formatWhen(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  const diffMs = Date.now() - date.getTime();
+  const minutes = Math.round(diffMs / 60000);
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+  });
+}
+
+function toNotification(item: InboxNotification): Notification {
+  return {
+    id: item.id,
+    title: item.title,
+    description: item.body,
+    time: formatWhen(item.created_at),
+    category: "account",
+    unread: item.opened_at == null,
+    href: item.brief_id ? "/reports" : undefined,
+  };
+}
+
 const BoardHeader = () => {
+  const router = useRouter();
   const [notifications, setNotifications] =
     useState<Notification[]>(initialNotifications);
 
-  const markAllRead = () => {
+  const refresh = useCallback(async () => {
+    if (!authEnabled()) return;
+    try {
+      const items = await listNotifications();
+      setNotifications(items.map(toNotification));
+    } catch {
+      setNotifications([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const markRead = async (id: string) => {
+    const current = notifications.find((notification) => notification.id === id);
+    setNotifications((prev) =>
+      prev.map((notification) =>
+        notification.id === id ? { ...notification, unread: false } : notification,
+      ),
+    );
+    if (authEnabled()) {
+      try {
+        await openNotification(id);
+      } catch {
+        void refresh();
+        return;
+      }
+    }
+    if (current?.href) router.push(current.href);
+  };
+
+  const markAllRead = async () => {
+    const unread = notifications.filter((notification) => notification.unread);
     setNotifications((prev) =>
       prev.map((notification) => ({
         ...notification,
         unread: false,
       })),
     );
+    if (!authEnabled() || unread.length === 0) return;
+    try {
+      await Promise.all(unread.map((notification) => openNotification(notification.id)));
+    } catch {
+      void refresh();
+    }
   };
 
-  const markRead = (id: number) => {
-    setNotifications((prev) =>
-      prev.map((notification) =>
-        notification.id === id
-          ? { ...notification, unread: false }
-          : notification,
-      ),
-    );
-  };
   const pathname = usePathname();
   const items = navigation
     .flatMap((g) => g.item)

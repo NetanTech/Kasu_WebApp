@@ -24,7 +24,7 @@ const notificationTabs = [
 
 type NotificationDropDownProps = {
   notifications: Notification[];
-  onMarkRead: (id: number) => void;
+  onMarkRead: (id: string) => void;
   onMarkAllRead: () => void;
 };
 

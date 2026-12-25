@@ -8,16 +8,33 @@ import Modal from "@/app/components/ui/Modal";
 import Select from "@/app/components/ui/Select";
 import TextField from "@/app/components/ui/Textfield";
 import { Plus } from "lucide-react";
+import { ApiError } from "@/app/lib/api/client";
+import { recordStockCount } from "@/app/lib/api/inventory";
 import { stockItems } from "../stock-level/stockLevels.data";
+import AddPurchaseModal from "./AddPurchaseModal";
 
 type Step = "form" | "result";
 
+export type CountProduct = {
+  id: string;
+  name: string;
+  onHand: string;
+};
+
 interface CountResult {
   product: string;
-  previousCount: number;
-  counted: number;
+  previousCount: string;
+  counted: string;
+  difference: string;
   unit: string;
 }
+
+type InventoryHeaderProps = {
+  /** Live products available to count. When omitted, the demo stock list is used. */
+  products?: CountProduct[];
+  live?: boolean;
+  onChanged?: () => void;
+};
 
 const parseOnHand = (onHand: string): { count: number; unit: string } => {
   const match = onHand.trim().match(/^(-?\d+(?:[.,]\d+)?)\s*(.*)$/);
@@ -28,22 +45,56 @@ const parseOnHand = (onHand: string): { count: number; unit: string } => {
   };
 };
 
-const formatUnits = (count: number, unit: string) => `${count} ${unit}`;
+function todayIso(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
-const InventoryHeader = () => {
+const formatCount = (value: string) => {
+  const n = Number(value);
+  return Number.isFinite(n)
+    ? n.toLocaleString("en-NG", { maximumFractionDigits: 2 })
+    : value;
+};
+
+const formatUnits = (count: string, unit: string) =>
+  unit ? `${count} ${unit}` : count;
+
+const InventoryHeader = ({
+  products,
+  live = false,
+  onChanged,
+}: InventoryHeaderProps) => {
   const [open, setOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const [step, setStep] = useState<Step>("form");
   const [productId, setProductId] = useState("");
   const [countedQuantity, setCountedQuantity] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [errors, setErrors] = useState<{
     product?: string;
     countedQuantity?: string;
   }>({});
   const [result, setResult] = useState<CountResult | null>(null);
 
+  const choices = useMemo<CountProduct[]>(
+    () =>
+      products ??
+      stockItems.map((item) => ({
+        id: item.id,
+        name: item.product,
+        onHand: item.onHand,
+      })),
+    [products],
+  );
+
   const productOptions = useMemo(
-    () => stockItems.map((item) => ({ value: item.id, label: item.product })),
-    [],
+    () => choices.map((item) => ({ value: item.id, label: item.name })),
+    [choices],
   );
 
   const resetForm = () => {
@@ -51,6 +102,7 @@ const InventoryHeader = () => {
     setProductId("");
     setCountedQuantity("");
     setErrors({});
+    setSaveError(null);
     setResult(null);
   };
 
@@ -59,9 +111,9 @@ const InventoryHeader = () => {
     if (!nextOpen) resetForm();
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const nextErrors: { product?: string; countedQuantity?: string } = {};
-    const selectedItem = stockItems.find((item) => item.id === productId);
+    const selectedItem = choices.find((item) => item.id === productId);
     const rawQuantity = countedQuantity.trim();
 
     if (!selectedItem) {
@@ -70,8 +122,8 @@ const InventoryHeader = () => {
 
     if (!rawQuantity) {
       nextErrors.countedQuantity = "Enter the counted quantity.";
-    } else if (!/^\d+$/.test(rawQuantity)) {
-      nextErrors.countedQuantity = "Enter a whole number.";
+    } else if (!/^\d+(?:\.\d+)?$/.test(rawQuantity)) {
+      nextErrors.countedQuantity = "Enter a quantity of zero or more.";
     } else if (Number(rawQuantity) < 0) {
       nextErrors.countedQuantity = "Quantity cannot be negative.";
     }
@@ -79,25 +131,56 @@ const InventoryHeader = () => {
     setErrors(nextErrors);
     if (nextErrors.product || nextErrors.countedQuantity || !selectedItem) return;
 
-    const counted = Number(rawQuantity);
     const { count: previousCount, unit } = parseOnHand(selectedItem.onHand);
+    const counted = Number(rawQuantity);
 
-    setResult({
-      product: selectedItem.product,
-      previousCount,
-      counted,
-      unit,
-    });
-    setStep("result");
+    if (!live) {
+      const difference = counted - previousCount;
+      setResult({
+        product: selectedItem.name,
+        previousCount: String(previousCount),
+        counted: rawQuantity,
+        difference:
+          difference === 0 ? "None" : `${difference > 0 ? "+" : ""}${difference}`,
+        unit,
+      });
+      setStep("result");
+      return;
+    }
+
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const [saved] = await recordStockCount({
+        counted_on: todayIso(),
+        product_id: selectedItem.id,
+        counted_qty: rawQuantity,
+      });
+      const expected = saved.expected_qty ?? String(previousCount);
+      const variance = saved.variance_qty;
+      setResult({
+        product: saved.product_name ?? selectedItem.name,
+        previousCount: formatCount(expected),
+        counted: formatCount(saved.counted_qty),
+        difference:
+          variance == null || Number(variance) === 0
+            ? "None"
+            : `${Number(variance) > 0 ? "+" : ""}${formatCount(variance)}`,
+        unit: saved.unit ?? unit,
+      });
+      setStep("result");
+      onChanged?.();
+    } catch (err) {
+      setSaveError(
+        err instanceof ApiError ? err.message : "Could not save the count. Try again.",
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const difference = result ? result.counted - result.previousCount : 0;
-  const differenceLabel =
-    !result || difference === 0
-      ? "None"
-      : `${difference > 0 ? "+" : ""}${difference} ${result.unit}`;
   const resultTitle =
-    !result || difference === 0 ? "Count matches" : "Count recorded";
+    !result || result.difference === "None" ? "Count matches" : "Count recorded";
 
   return (
     <>
@@ -110,9 +193,12 @@ const InventoryHeader = () => {
         </div>
 
         <div className="flex w-full flex-col gap-3 lg:w-fit lg:flex-row lg:items-center lg:gap-6">
-          <button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e7e7e7] bg-white px-2.5 py-2 body-xsmall-medium text-black lg:w-fit">
+          <button
+            type="button"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e7e7e7] bg-white px-2.5 py-2 body-xsmall-medium text-black lg:w-fit"
+          >
             <Calendar className="text-grey-400" />
-            This Month (October)
+            {live ? "Last 30 days" : "This Month (October)"}
             <ChevronDown className="text-grey-400" />
           </button>
           <div className="flex w-full gap-3 lg:w-auto">
@@ -129,12 +215,19 @@ const InventoryHeader = () => {
               size="sm"
               className="flex-1 lg:w-fit"
               leadingIcon={<Plus />}
+              onClick={() => setAddOpen(true)}
             >
               Add Stock
             </Button>
           </div>
         </div>
       </div>
+
+      <AddPurchaseModal
+        open={addOpen}
+        onOpenChange={setAddOpen}
+        onCreated={onChanged}
+      />
 
       <Modal
         open={open}
@@ -152,8 +245,13 @@ const InventoryHeader = () => {
         footer={
           step === "form" ? (
             <div className="flex w-full justify-end">
-              <Button size="sm" variant="primary" onClick={handleSubmit}>
-                Save count
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => void handleSubmit()}
+                isDisabled={saving}
+              >
+                {saving ? "Saving…" : "Save count"}
               </Button>
             </div>
           ) : (
@@ -162,7 +260,7 @@ const InventoryHeader = () => {
                 Count another
               </Button>
               <Button size="sm" variant="primary" onClick={() => handleOpenChange(false)}>
-                Save count
+                Done
               </Button>
             </div>
           )
@@ -173,7 +271,7 @@ const InventoryHeader = () => {
             className="flex flex-col gap-4"
             onSubmit={(e) => {
               e.preventDefault();
-              handleSubmit();
+              void handleSubmit();
             }}
           >
             <Select
@@ -191,7 +289,7 @@ const InventoryHeader = () => {
             <TextField
               label="Counted quantity"
               placeholder="60"
-              inputMode="numeric"
+              inputMode="decimal"
               value={countedQuantity}
               onChange={(e) => {
                 setCountedQuantity(e.target.value);
@@ -200,6 +298,11 @@ const InventoryHeader = () => {
               }}
               error={errors.countedQuantity}
             />
+            {saveError ? (
+              <p className="text-sm text-red-600" role="alert">
+                {saveError}
+              </p>
+            ) : null}
           </form>
         ) : result ? (
           <div className="flex flex-col gap-6">
@@ -239,7 +342,9 @@ const InventoryHeader = () => {
                 <div className="flex items-center justify-between gap-4">
                   <span className="body-xsmall-regular text-grey-300">Difference</span>
                   <span className="body-xsmall-medium text-black">
-                    {differenceLabel}
+                    {result.difference === "None"
+                      ? "None"
+                      : formatUnits(result.difference, result.unit)}
                   </span>
                 </div>
               </div>

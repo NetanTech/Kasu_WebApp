@@ -92,3 +92,69 @@ export async function apiRequest<T>(
   }
   return parsed as T;
 }
+
+/** Multipart upload. The browser sets the Content-Type boundary. */
+export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  const headers: Record<string, string> = {};
+  let access = getAccessToken();
+  if (access) headers.Authorization = `Bearer ${access}`;
+
+  const send = () =>
+    fetch(`${apiBaseUrl()}${path.startsWith("/") ? path : `/${path}`}`, {
+      method: "POST",
+      headers,
+      body: form,
+    });
+
+  let res = await send();
+  if (res.status === 401) {
+    const next = await refreshAccessToken();
+    if (next) {
+      headers.Authorization = `Bearer ${next}`;
+      res = await send();
+    }
+  }
+
+  const parsed = await parseBody(res);
+  if (!res.ok) {
+    throw new ApiError(res.status, detailMessage(parsed, res.statusText), parsed);
+  }
+  return parsed as T;
+}
+
+function downloadName(disposition: string | null, fallback: string): string {
+  const match = disposition?.match(/filename="([^"]+)"/);
+  return match?.[1] || fallback;
+}
+
+/** Authenticated file download. The API returns the file as an attachment. */
+export async function apiDownload(path: string, fallbackName: string): Promise<void> {
+  const headers: Record<string, string> = {};
+  let access = getAccessToken();
+  if (access) headers.Authorization = `Bearer ${access}`;
+
+  const send = () =>
+    fetch(`${apiBaseUrl()}${path.startsWith("/") ? path : `/${path}`}`, { headers });
+
+  let res = await send();
+  if (res.status === 401) {
+    const next = await refreshAccessToken();
+    if (next) {
+      headers.Authorization = `Bearer ${next}`;
+      res = await send();
+    }
+  }
+
+  if (!res.ok) {
+    const parsed = await parseBody(res);
+    throw new ApiError(res.status, detailMessage(parsed, res.statusText), parsed);
+  }
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = downloadName(res.headers.get("Content-Disposition"), fallbackName);
+  link.click();
+  URL.revokeObjectURL(url);
+}

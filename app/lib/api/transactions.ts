@@ -74,6 +74,14 @@ export async function listSales(options?: {
   return apiRequest<TransactionPage>(`${path}?${params}`, { auth: true });
 }
 
+/** Count live records of one kind. The page total is independent of the item limit. */
+export async function countTransactions(kind: string): Promise<number> {
+  const path = await businessPath("/transactions");
+  const params = new URLSearchParams({ kind, limit: "1" });
+  const page = await apiRequest<TransactionPage>(`${path}?${params}`, { auth: true });
+  return page.total;
+}
+
 export async function createSale(input: CreateSaleInput): Promise<Transaction> {
   const path = await businessPath("/transactions");
   return apiRequest<Transaction>(path, {
@@ -109,9 +117,18 @@ export type ProductPerformance = {
   }>;
 };
 
-export async function fetchProductPerformance(): Promise<ProductPerformance> {
+export async function fetchProductPerformance(range?: {
+  start?: string;
+  end?: string;
+}): Promise<ProductPerformance> {
   const path = await businessPath("/analytics/products");
-  return apiRequest<ProductPerformance>(path, { auth: true });
+  const params = new URLSearchParams();
+  if (range?.start) params.set("start", range.start);
+  if (range?.end) params.set("end", range.end);
+  const query = params.toString();
+  return apiRequest<ProductPerformance>(query ? `${path}?${query}` : path, {
+    auth: true,
+  });
 }
 
 export type OverviewLite = {
@@ -121,7 +138,14 @@ export type OverviewLite = {
   data: { transactions: number };
 };
 
-export async function fetchSalesOverview(): Promise<OverviewLite> {
+export async function fetchSalesOverview(range?: {
+  start?: string;
+  end?: string;
+}): Promise<OverviewLite> {
   const path = await businessPath("/analytics/overview");
-  return apiRequest<OverviewLite>(path, { auth: true });
+  const params = new URLSearchParams();
+  if (range?.start) params.set("start", range.start);
+  if (range?.end) params.set("end", range.end);
+  const query = params.toString();
+  return apiRequest<OverviewLite>(query ? `${path}?${query}` : path, { auth: true });
 }

@@ -1,6 +1,7 @@
 import { apiRequest } from "./client";
 import { resolveBusinessId } from "./businesses";
 import type { Transaction, TransactionPage } from "./transactions";
+import { fetchTrendSeries, type TrendRange } from "./trends";
 
 /** "expense" is a business cost; "personal_expense" is personal spending paid from business cash. */
 export type ExpenseKind = "expense" | "personal_expense";
@@ -110,25 +111,6 @@ export async function fetchExpenseBreakdown(): Promise<ExpenseBreakdownView> {
  * Spending over time. "week" shows the last 12 weeks; "month" shows the last 6 months and
  * "year" the last 12 months.
  */
-export async function fetchExpenseTrend(
-  range: "week" | "month" | "year",
-): Promise<ExpenseTrendView> {
-  const today = new Date();
-  const end = today.toISOString().slice(0, 10);
-  const start = new Date(today);
-  let granularity: ExpenseTrendView["granularity"] = "month";
-  if (range === "week") {
-    granularity = "week";
-    start.setDate(start.getDate() - 7 * 12);
-  } else {
-    start.setMonth(start.getMonth() - (range === "year" ? 11 : 5));
-    start.setDate(1);
-  }
-  const params = new URLSearchParams({
-    start: start.toISOString().slice(0, 10),
-    end,
-    granularity,
-  });
-  const path = await businessPath("/analytics/trends");
-  return apiRequest<ExpenseTrendView>(`${path}?${params}`, { auth: true });
+export async function fetchExpenseTrend(range: TrendRange): Promise<ExpenseTrendView> {
+  return fetchTrendSeries(range);
 }

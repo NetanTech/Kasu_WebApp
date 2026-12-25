@@ -6,7 +6,7 @@ export interface Purchase {
   date: string;
   product: string;
   supplier: string;
-  quantity: number;
+  quantity: number | string;
   unitCost: number;
 }
 

@@ -17,8 +17,8 @@ const RecentSalesTable = ({ sales, state = "default" }: RecentSalesTableProps) =
     return (
       <EmptyState
         icon={ReceiptText}
-        title="No sales recorded yet"
-        description="New market transactions will show up here as soon as they are recorded."
+        title="No sales in this period"
+        description="Sales recorded in this period will show up here as soon as they are saved."
       />
     );
   }

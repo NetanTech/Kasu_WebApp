@@ -15,7 +15,7 @@ const CashFlowHeader = () => (
         className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#e7e7e7] bg-white px-2.5 py-2 body-xsmall-medium text-black lg:w-fit"
       >
         <Calendar className="text-grey-400" />
-        This Month (October)
+        This Month ({new Date().toLocaleDateString("en-GB", { month: "long" })})
         <ChevronDown className="text-grey-400" />
       </button>
     </div>

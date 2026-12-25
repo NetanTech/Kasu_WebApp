@@ -1,5 +1,6 @@
 import { ErrorState } from "@/app/components/ui/StatePanel";
 import type { DataState } from "@/app/components/ui/states";
+import type { ImportDetail } from "@/app/lib/api/imports";
 import { Skeleton } from "@/components/ui/skeleton";
 import BankAndPosCard from "../BankAndPosCard";
 import ExcelCsvUploadCard from "../ExcelCsvUploadCard";
@@ -10,9 +11,19 @@ import WhatsappCard from "../WhatsappCard";
 
 type DataSourcesListProps = {
   state?: DataState;
+  live?: boolean;
+  recordCount?: number;
+  onUploaded?: (batch: ImportDetail) => void;
+  onTypeNote?: () => void;
 };
 
-const DataSourcesList = ({ state = "default" }: DataSourcesListProps) => {
+const DataSourcesList = ({
+  state = "default",
+  live = false,
+  recordCount = 0,
+  onUploaded,
+  onTypeNote,
+}: DataSourcesListProps) => {
   if (state === "loading") {
     return (
       <div aria-hidden className="flex w-full flex-col gap-4">
@@ -23,17 +34,16 @@ const DataSourcesList = ({ state = "default" }: DataSourcesListProps) => {
     );
   }
 
-
   if (state === "error") {
     return <ErrorState description="We couldn't load your data sources." />;
   }
 
   return (
     <>
-      <ExcelCsvUploadCard />
-      <SampleRecordsCard />
+      <ExcelCsvUploadCard live={live} onUploaded={onUploaded} />
+      <SampleRecordsCard live={live} recordCount={recordCount} />
       <PhotoReceiptCard />
-      <VoiceTextNotesCard />
+      <VoiceTextNotesCard live={live} onTypeNote={onTypeNote} />
       <WhatsappCard />
       <BankAndPosCard />
     </>
